@@ -1,0 +1,562 @@
+Video-pembelajaran.html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Video Pembelajaran | NEXORA MATHVERSE</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f5f7ff, #edf2ff, #f9efff);
+            color: #555879;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+
+        header {
+            text-align: center;
+            padding: 45px 20px;
+            background: linear-gradient(120deg, #d9eaff, #e8ddff, #f5e5ff);
+            border-radius: 0 0 35px 35px;
+            box-shadow: 0 6px 20px #dcdcf0;
+        }
+
+        .header-icon {
+            font-size: 42px;
+        }
+
+        header h1 {
+            color: #7185cf;
+            font-size: 32px;
+            margin: 12px 0;
+        }
+
+        header p {
+            color: #77799d;
+            line-height: 1.7;
+        }
+
+        /* CONTAINER */
+
+        .container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        /* TOMBOL KEMBALI */
+
+        .back-button {
+            display: inline-block;
+            padding: 12px 20px;
+            background: white;
+            color: #7185cf;
+            border: 1px solid #dfe3ff;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 12px #e1e2f2;
+            transition: .3s;
+        }
+
+        .back-button:hover {
+            background: #7185cf;
+            color: white;
+        }
+
+        /* JUDUL */
+
+        .section-title {
+            text-align: center;
+            margin: 35px 0 25px;
+        }
+
+        .section-title h2 {
+            color: #7185cf;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #777995;
+            line-height: 1.7;
+        }
+
+        /* PENCARIAN */
+
+        .search-box {
+            display: block;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 30px;
+            padding: 14px 18px;
+            border: 1px solid #dfe3ff;
+            border-radius: 25px;
+            outline: none;
+            font-size: 14px;
+            background: white;
+            color: #555879;
+        }
+
+        .search-box:focus {
+            border-color: #9aa9e5;
+            box-shadow: 0 0 10px #e0e5ff;
+        }
+
+        /* GRID VIDEO */
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        /* KARTU VIDEO */
+
+        .video-card {
+            background: white;
+            border: 1px solid #e1e5ff;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px #dedff1;
+            transition: .3s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px #d0d3ed;
+        }
+
+        .video-frame {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #e9e8f8;
+            overflow: hidden;
+        }
+
+        .video-frame video,
+        .video-frame iframe {
+            width: 100%;
+            height: 100%;
+            display: block;
+            border: none;
+            object-fit: contain;
+            background: #222;
+        }
+
+        .video-info {
+            padding: 20px;
+        }
+
+        .video-info h3 {
+            color: #7185cf;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .video-info p {
+            color: #777995;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .video-label {
+            display: inline-block;
+            padding: 6px 11px;
+            margin-bottom: 12px;
+            border-radius: 20px;
+            background: #eee6ff;
+            color: #9075c9;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* PESAN KOSONG */
+
+        .empty-message {
+            grid-column: 1 / -1;
+            text-align: center;
+            background: white;
+            padding: 35px 20px;
+            border-radius: 20px;
+            border: 1px dashed #cbd3f2;
+            color: #8589b5;
+            line-height: 1.8;
+        }
+
+        .empty-message .empty-icon {
+            display: block;
+            font-size: 45px;
+            margin-bottom: 12px;
+        }
+
+        .status-message {
+            text-align: center;
+            padding: 20px;
+            color: #8589b5;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 30px 15px;
+            color: #8585a5;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 700px) {
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 26px;
+            }
+
+            .section-title h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-icon">🎬</div>
+
+        <h1>Video Pembelajaran</h1>
+
+        <p>Discover Mathematics Through Video Learning</p>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="container">
+
+        <a href="Media-pembelajaran.html" class="back-button">
+            ← Kembali ke Media Pembelajaran
+        </a>
+
+        <section class="section-title">
+
+            <h2>Explore Learning Videos ✨</h2>
+
+            <p>
+                Pelajari berbagai konsep matematika melalui
+                video pembelajaran yang menarik dan mudah dipahami.
+            </p>
+
+        </section>
+
+        <!-- PENCARIAN -->
+        <input
+            type="search"
+            id="cariVideo"
+            class="search-box"
+            placeholder="🔍 Cari video pembelajaran..."
+        >
+
+        <!-- STATUS -->
+        <div id="status" class="status-message">
+            Memuat video...
+        </div>
+
+        <!-- DAFTAR VIDEO -->
+        <section id="daftarVideo" class="video-grid"></section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 NEXORA MATHVERSE</p>
+        <p>Learn Mathematics in a Creative Way ☁️</p>
+    </footer>
+
+    <script>
+        const NAMA_DATABASE = "NexoraMediaDB";
+        const VERSI_DATABASE = 3;
+
+        let semuaVideo = [];
+        let alamatSementara = [];
+
+        const daftar = document.getElementById("daftarVideo");
+        const status = document.getElementById("status");
+        const pencarian = document.getElementById("cariVideo");
+
+        // MEMBERSIHKAN URL SEMENTARA
+
+        function bersihkanAlamat() {
+            alamatSementara.forEach(alamat => {
+                URL.revokeObjectURL(alamat);
+            });
+
+            alamatSementara = [];
+        }
+
+        // MEMBUKA DATABASE
+
+        function bukaDatabase() {
+            return new Promise((resolve, reject) => {
+
+                const request = indexedDB.open(
+                    NAMA_DATABASE,
+                    VERSI_DATABASE
+                );
+
+                request.onsuccess = () => {
+                    resolve(request.result);
+                };
+
+                request.onerror = () => {
+                    reject(request.error);
+                };
+
+                request.onblocked = () => {
+                    reject(new Error(
+                        "Database sedang digunakan oleh halaman lain. Tutup tab admin media terlebih dahulu."
+                    ));
+                };
+            });
+        }
+
+        // MENGAMBIL DATA VIDEO
+
+        async function ambilVideo() {
+
+            try {
+                status.textContent = "Memuat video...";
+
+                const db = await bukaDatabase();
+
+                if (!db.objectStoreNames.contains("media")) {
+                    db.close();
+                    throw new Error("Tempat penyimpanan media tidak ditemukan.");
+                }
+
+                const transaksi = db.transaction("media", "readonly");
+                const penyimpanan = transaksi.objectStore("media");
+                const request = penyimpanan.getAll();
+
+                request.onsuccess = () => {
+
+                    semuaVideo = request.result.filter(item =>
+                        String(item.jenis || "").toLowerCase() === "video"
+                    );
+
+                    db.close();
+
+                    tampilkanVideo();
+                };
+
+                request.onerror = () => {
+                    db.close();
+                    status.textContent = "Gagal membaca data video.";
+                };
+
+            } catch (error) {
+
+                console.error(error);
+
+                status.textContent = error.message ||
+                    "Tidak dapat menghubungkan ke penyimpanan media.";
+            }
+        }
+
+        // MENGUBAH LINK YOUTUBE MENJADI LINK EMBED
+
+        function linkYouTube(url) {
+
+            try {
+                const alamat = new URL(url);
+                let id = "";
+
+                if (alamat.hostname.includes("youtu.be")) {
+                    id = alamat.pathname.slice(1).split("/")[0];
+                } else if (
+                    alamat.hostname.includes("youtube.com") ||
+                    alamat.hostname.includes("youtube-nocookie.com")
+                ) {
+                    if (alamat.pathname === "/watch") {
+                        id = alamat.searchParams.get("v") || "";
+                    } else {
+                        const bagian = alamat.pathname.split("/");
+                        const posisi = bagian.findIndex(item =>
+                            ["embed", "shorts", "live"].includes(item)
+                        );
+
+                        if (posisi !== -1) {
+                            id = bagian[posisi + 1] || "";
+                        }
+                    }
+                }
+
+                if (id) {
+                    return "https://www.youtube-nocookie.com/embed/" +
+                        encodeURIComponent(id);
+                }
+
+            } catch (error) {
+                return "";
+            }
+
+            return "";
+        }
+
+        // MEMBUAT PEMUTAR VIDEO
+
+        function buatPemutar(item) {
+
+            const bingkai = document.createElement("div");
+            bingkai.className = "video-frame";
+
+            if (item.file instanceof Blob) {
+
+                const alamat = URL.createObjectURL(item.file);
+                alamatSementara.push(alamat);
+
+                const video = document.createElement("video");
+                video.src = alamat;
+                video.controls = true;
+                video.preload = "metadata";
+                video.playsInline = true;
+
+                bingkai.appendChild(video);
+
+            } else if (item.tautan) {
+
+                const alamatYouTube = linkYouTube(item.tautan);
+
+                if (alamatYouTube) {
+
+                    const iframe = document.createElement("iframe");
+
+                    iframe.src = alamatYouTube;
+                    iframe.title = item.judul || "Video Pembelajaran";
+                    iframe.allow =
+                        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+                    iframe.allowFullscreen = true;
+
+                    bingkai.appendChild(iframe);
+
+                } else {
+
+                    const video = document.createElement("video");
+
+                    video.src = item.tautan;
+                    video.controls = true;
+                    video.preload = "metadata";
+                    video.playsInline = true;
+
+                    bingkai.appendChild(video);
+                }
+
+            } else {
+
+                bingkai.textContent = "Video tidak tersedia.";
+            }
+
+            return bingkai;
+        }
+
+        // MENAMPILKAN VIDEO
+
+        function tampilkanVideo() {
+
+            bersihkanAlamat();
+
+            daftar.innerHTML = "";
+
+            const kataKunci = pencarian.value.toLowerCase().trim();
+
+            const hasil = semuaVideo.filter(item => {
+
+                const judul = (item.judul || "").toLowerCase();
+                const deskripsi = (item.deskripsi || "").toLowerCase();
+
+                return judul.includes(kataKunci) ||
+                    deskripsi.includes(kataKunci);
+            });
+
+            status.textContent = "";
+
+            if (hasil.length === 0) {
+
+                daftar.innerHTML = `
+                    <div class="empty-message">
+                        <span class="empty-icon">🎬</span>
+
+                        <h3>Belum Ada Video Pembelajaran</h3>
+
+                        <p>
+                            Tambahkan video melalui halaman
+                            Kelola Media agar video muncul di sini.
+                        </p>
+                    </div>
+                `;
+
+                return;
+            }
+
+            hasil.forEach(item => {
+
+                const kartu = document.createElement("article");
+                kartu.className = "video-card";
+
+                const pemutar = buatPemutar(item);
+
+                const informasi = document.createElement("div");
+                informasi.className = "video-info";
+
+                const label = document.createElement("span");
+                label.className = "video-label";
+                label.textContent = "VIDEO PEMBELAJARAN";
+
+                const judul = document.createElement("h3");
+                judul.textContent = item.judul || "Video Matematika";
+
+                const deskripsi = document.createElement("p");
+                deskripsi.textContent =
+                    item.deskripsi || "Tidak ada deskripsi.";
+
+                informasi.appendChild(label);
+                informasi.appendChild(judul);
+                informasi.appendChild(deskripsi);
+
+                kartu.appendChild(pemutar);
+                kartu.appendChild(informasi);
+
+                daftar.appendChild(kartu);
+            });
+        }
+
+        // PENCARIAN VIDEO
+
+        pencarian.addEventListener("input", tampilkanVideo);
+
+        // MEMBERSIHKAN URL KETIKA HALAMAN DITUTUP
+
+        window.addEventListener("beforeunload", bersihkanAlamat);
+
+        // JALANKAN HALAMAN
+
+        ambilVideo();
+    </script>
+
+</body>
+</html>
