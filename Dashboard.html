@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard Admin | NEXORA MATHVERSE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f3f5ff;
+    color: #39415f;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    overflow-y: auto;
+    background: linear-gradient(180deg, #c9dcff, #e6d8ff);
+    padding: 25px 15px;
+    position: fixed;
+    left: 0;
+    top: 0;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #455b9b;
+}
+
+.logo h2 {
+    font-size: 21px;
+}
+
+.logo p {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.admin-profile {
+    text-align: center;
+    padding: 15px 10px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #b8c9ef;
+}
+
+.admin-profile img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 22px;
+    border: 3px solid white;
+    margin-bottom: 12px;
+}
+
+.admin-profile h3 {
+    font-size: 15px;
+    color: #536ca8;
+    line-height: 1.5;
+}
+
+.admin-role {
+    font-family: cursive;
+    font-size: 22px;
+    color: #9476b8;
+    margin: 8px 0;
+}
+
+.admin-profile span {
+    display: block;
+    color: #536ca8;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.sidebar a {
+    display: block;
+    text-decoration: none;
+    color: #46547f;
+    padding: 12px;
+    margin: 6px 0;
+    border-radius: 10px;
+    transition: .2s;
+}
+
+.sidebar a:hover {
+    background: white;
+}
+
+/* AREA UTAMA */
+.main {
+    margin-left: 250px;
+    padding: 30px;
+    min-width: 0;
+}
+
+/* HEADER */
+header {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px #dce2f5;
+}
+
+header h1 {
+    color: #536ca8;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #78809c;
+    line-height: 1.6;
+}
+
+/* KARTU DASHBOARD */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px #dfe4f5;
+    min-width: 0;
+}
+
+.dashboard-card {
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.card h3 {
+    color: #536ca8;
+    margin-bottom: 10px;
+}
+
+.card p {
+    margin: 8px 0;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.card a {
+    color: #647bc0;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.dashboard-card a {
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+/* KARTU MEDIA */
+.media-shortcut {
+    background: linear-gradient(135deg, #e6f3ff, #f0eaff);
+    border: 1px solid #d7e5ff;
+}
+
+/* KARTU KUIS */
+.quiz-shortcut {
+    background: linear-gradient(135deg, #fce8f3, #eae8ff);
+    border: 1px solid #ead9f5;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8991ad;
+    line-height: 1.7;
+}
+
+/* TABLET */
+@media(max-width: 1100px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* HP */
+@media(max-width: 850px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        font-size: 13px;
+    }
+}
+
+@media(max-width: 480px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <div class="logo">
+        <h2>☁️ NEXORA</h2>
+        <p>MATHVERSE ADMIN</p>
+    </div>
+
+    <div class="admin-profile">
+        <img src="../assets/images/profil.jpg"
+             alt="Foto Admin">
+
+        <h3>Siska Makhdalena Zendrato</h3>
+
+        <p class="admin-role">Founder & Creator</p>
+
+        <span>Profil Admin</span>
+    </div>
+
+    <a href="dashboard.html">🏠 Dashboard</a>
+    <a href="#kelompok">📚 Kelompok 1–5</a>
+
+    <a href="Materi.html">📖 Kelola Materi</a>
+    <a href="Rumus.html">∑ Kelola Rumus</a>
+    <a href="Contoh-soal.html">📝 Contoh Soal</a>
+    <a href="Media.html">🖼️ Media Pembelajaran</a>
+    <a href="Kuis.html">🎯 Kuis & Latihan</a>
+
+</aside>
+
+<!-- DASHBOARD UTAMA -->
+<main class="main">
+
+    <header id="dashboard">
+        <h1>Selamat Datang di NEXORA MATHVERSE! ☁️</h1>
+
+        <p>
+            ☁️✨ BELAJAR MATEMATIKA DENGAN CARA YANG
+            MENYENANGKAN DAN INTERAKTIF! 🩵📐
+        </p>
+    </header>
+
+    <!-- KARTU KELOMPOK DAN MEDIA -->
+    <section class="grid" id="kelompok">
+
+        <div class="card dashboard-card">
+            <h3>📘 Kelompok 1</h3>
+            <p>Baris dan Deret</p>
+            <a href="Kelompok1.html">
+                Buka Kelompok →
+            </a>
+        </div>
+
+        <div class="card dashboard-card">
+            <h3>📗 Kelompok 2</h3>
+            <p>Trigonometri dan Sistem Koordinat</p>
+            <a href="Kelompok2.html">
+                Buka Kelompok →
+            </a>
+        </div>
+
+        <div class="card dashboard-card">
+            <h3>📙 Kelompok 3</h3>
+            <p>Matriks</p>
+            <a href="kelompok3.html">
+                Buka Kelompok →
+            </a>
+        </div>
+
+        <div class="card dashboard-card">
+            <h3>📕 Kelompok 4</h3>
+            <p>Logika Matematika</p>
+            <a href="kelompok4.html">
+                Buka Kelompok →
+            </a>
+        </div>
+
+        <div class="card dashboard-card">
+            <h3>📒 Kelompok 5</h3>
+            <p>Penerapan Matematika dalam TI</p>
+            <a href="kelompok5.html">
+                Buka Kelompok →
+            </a>
+        </div>
+
+        <!-- MEDIA PEMBELAJARAN -->
+        <div class="card dashboard-card media-shortcut">
+            <h3>🖼️ Media Pembelajaran</h3>
+
+            <p>
+                Gambar, video, dan dokumen pembelajaran.
+            </p>
+
+            <a href="media-pembelajaran.html">
+                Buka Media →
+            </a>
+        </div>
+
+        <!-- KUIS DAN LATIHAN -->
+        <div class="card dashboard-card quiz-shortcut">
+            <h3>🎯 Kuis & Latihan</h3>
+
+            <p>
+                Kumpulan kuis interaktif dan latihan matematika.
+            </p>
+
+            <a href="kuis-publik.html">
+                Buka Kuis →
+            </a>
+        </div>
+
+    </section>
+
+    <footer>
+        © 2026 NEXORA MATHVERSE
+        <br>
+        A Universe of Mathematical Discovery
+    </footer>
+
+</main>
+
+</body>
+</html>

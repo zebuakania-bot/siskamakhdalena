@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelompok 2 | NEXORA MATHVERSE</title>
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']]
+  },
+  svg: {fontCache: 'global'}
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #f5f5ff;
+  color: #41445d;
+  line-height: 1.8;
+}
+
+header {
+  background: linear-gradient(135deg,#dce9ff,#eadfff,#fce4f1);
+  text-align: center;
+  padding: 45px 20px;
+}
+
+header h1 {
+  color: #6679bd;
+  font-size: 30px;
+  margin: 0;
+}
+
+header p {
+  color: #666887;
+}
+
+.container {
+  max-width: 1050px;
+  margin: auto;
+  padding: 22px 16px;
+}
+
+.content-card {
+  background: white;
+  padding: 25px;
+  margin: 22px 0;
+  border-radius: 20px;
+  border: 1px solid #e1e5ff;
+  box-shadow: 0 5px 18px #deddf0;
+  scroll-margin-top: 20px;
+}
+
+h2 {
+  color: #7189d8;
+  border-bottom: 2px solid #e5e6ff;
+  padding-bottom: 10px;
+}
+
+h3 {
+  color: #927ac5;
+  margin-top: 24px;
+}
+
+.note {
+  background: #eef4ff;
+  border-left: 5px solid #8ba9ed;
+  padding: 15px;
+  border-radius: 10px;
+  margin: 15px 0;
+}
+
+.example {
+  background: #fff2f8;
+  border-left: 5px solid #e6a5c8;
+  padding: 15px;
+  border-radius: 10px;
+  margin: 15px 0;
+}
+
+.formula {
+  background: #f1edff;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+  margin: 15px 0;
+  overflow-x: auto;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 18px 0;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 570px;
+  text-align: center;
+}
+
+th, td {
+  border: 1px solid #dfe2f5;
+  padding: 12px;
+}
+
+th {
+  background: #e9eaff;
+  color: #626fae;
+}
+
+tr:nth-child(even) {
+  background: #f8f8ff;
+}
+
+/* NAVIGASI MATERI */
+
+.nav-card {
+  background: white;
+  padding: 22px;
+  border-radius: 20px;
+  border: 1px solid #e1e5ff;
+  box-shadow: 0 5px 18px #deddf0;
+  margin: 22px 0;
+}
+
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 10px;
+}
+
+.nav-grid a {
+  display: block;
+  text-decoration: none;
+  background: #eef0ff;
+  color: #6679bd;
+  padding: 11px 14px;
+  border-radius: 12px;
+  transition: .2s;
+  font-weight: 600;
+}
+
+.nav-grid a:hover {
+  background: #dce5ff;
+  transform: translateY(-2px);
+}
+
+/* KUIS */
+
+.quiz-question {
+  background: #f8f7ff;
+  border: 1px solid #e3e1f5;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 18px 0;
+}
+
+.quiz-question h3 {
+  margin-top: 0;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.option-btn {
+  width: 100%;
+  text-align: left;
+  border: 1px solid #dcdcf2;
+  background: white;
+  color: #515575;
+  border-radius: 11px;
+  padding: 12px 15px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.option-btn:hover:not(:disabled) {
+  background: #eeeaff;
+  border-color: #a99cda;
+}
+
+.option-btn:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.option-btn.correct {
+  background: #e3f6e9;
+  border: 2px solid #65b77c;
+  color: #27683b;
+}
+
+.option-btn.wrong {
+  background: #fff0f0;
+  border: 2px solid #e18b8b;
+  color: #a13e3e;
+}
+
+.feedback {
+  display: none;
+  padding: 14px;
+  border-radius: 12px;
+  margin-top: 15px;
+}
+
+.feedback.correct-feedback {
+  display: block;
+  background: #e8f8ed;
+  border-left: 5px solid #65b77c;
+}
+
+.feedback.wrong-feedback {
+  display: block;
+  background: #fff0f0;
+  border-left: 5px solid #e18b8b;
+}
+
+.quiz-summary {
+  background: #eeeaff;
+  padding: 20px;
+  border-radius: 15px;
+  margin-top: 25px;
+  text-align: center;
+}
+
+.quiz-summary button {
+  background: #8198df;
+  color: white;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+/* TOMBOL KEMBALI */
+
+.back-dashboard {
+  display: block;
+  width: fit-content;
+  margin: 35px auto 10px;
+  padding: 13px 25px;
+  background: linear-gradient(135deg,#8198df,#b49bdc);
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: bold;
+  box-shadow: 0 5px 12px #d5d2ed;
+  transition: .3s;
+}
+
+.back-dashboard:hover {
+  transform: translateY(-3px);
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #8585a5;
+}
+
+@media(max-width:600px) {
+  header h1 {
+    font-size: 23px;
+  }
+
+  .content-card {
+    padding: 18px;
+  }
+
+  .nav-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+</style>
+</head>
+
+<body data-kelompok="Kelompok 2">
+
+<header>
+  <h1>∠ TRIGONOMETRI & SISTEM KOORDINAT</h1>
+  <p>NEXORA MATHVERSE · Kelompok 2</p>
+  <p>Explore the beauty of mathematical relationships ✨</p>
+</header>
+
+<main class="container">
+
+<!-- NAVIGASI MATERI -->
+
+<section class="nav-card">
+  <h2>☁️ Navigasi Materi</h2>
+  <p>Klik bagian yang ingin kamu pelajari. Halaman akan langsung menuju materi tersebut.</p>
+
+  <div class="nav-grid">
+    <a href="#pendahuluan">01. Pendahuluan</a>
+    <a href="#pengertian-trigonometri">02. Pengertian Trigonometri</a>
+    <a href="#enam-fungsi">03. Enam Fungsi Trigonometri</a>
+    <a href="#sudut-istimewa">04. Sudut Istimewa</a>
+    <a href="#identitas">05. Identitas Trigonometri</a>
+    <a href="#lingkaran-satuan">06. Lingkaran Satuan</a>
+    <a href="#kuadran-trigonometri">07. Kuadran Trigonometri</a>
+    <a href="#aturan-sinus-cosinus">08. Aturan Sinus dan Cosinus</a>
+    <a href="#pengertian-koordinat">09. Sistem Koordinat</a>
+    <a href="#kuadran-kartesius">10. Kuadran Kartesius</a>
+    <a href="#jarak-titik">11. Jarak Dua Titik</a>
+    <a href="#titik-tengah">12. Titik Tengah</a>
+    <a href="#gradien">13. Gradien</a>
+    <a href="#persamaan-garis">14. Persamaan Garis</a>
+    <a href="#penerapan">15. Penerapan dalam TI</a>
+    <a href="#rumus-dinamis">16. Rumus Tambahan</a>
+    <a href="#contoh-soal">17. Contoh Soal</a>
+    <a href="#kuis">18. Kuis dan Latihan</a>
+    <a href="#kesimpulan">19. Kesimpulan</a>
+  </div>
+</section>
+
+<!-- 1 -->
+
+<section class="content-card" id="pendahuluan">
+<h2>1. Pendahuluan</h2>
+<p>
+Trigonometri merupakan cabang matematika yang mempelajari
+hubungan antara sudut dan panjang sisi segitiga.
+Trigonometri digunakan dalam pengukuran, navigasi,
+arsitektur, fisika, dan teknologi informasi.
+</p>
+
+<p>
+Sistem koordinat merupakan metode untuk menentukan
+posisi suatu titik menggunakan pasangan bilangan.
+Kedua materi ini saling berhubungan dalam berbagai
+permasalahan matematika.
+</p>
+
+<h3>Tujuan Pembelajaran</h3>
+<ul>
+<li>Memahami pengertian trigonometri.</li>
+<li>Mengenali enam fungsi trigonometri.</li>
+<li>Menghafal nilai sudut istimewa.</li>
+<li>Memahami identitas trigonometri.</li>
+<li>Memahami sistem koordinat Kartesius.</li>
+<li>Menghitung jarak, titik tengah, dan gradien.</li>
+</ul>
+</section>
+
+<!-- 2 -->
+
+<section class="content-card" id="pengertian-trigonometri">
+<h2>2. Pengertian Trigonometri</h2>
+
+<p>
+Trigonometri berasal dari kata Yunani, yaitu
+<i>trigonon</i> yang berarti segitiga dan
+<i>metron</i> yang berarti ukuran.
+</p>
+
+<p>Dalam segitiga siku-siku terdapat tiga sisi utama:</p>
+
+<ul>
+<li><b>Sisi depan:</b> sisi yang berhadapan dengan sudut yang diamati.</li>
+<li><b>Sisi samping:</b> sisi yang berdekatan dengan sudut yang diamati, selain sisi miring.</li>
+<li><b>Sisi miring:</b> sisi terpanjang yang berhadapan dengan sudut siku-siku.</li>
+</ul>
+
+<div class="note">
+Ingat! Sisi depan dan samping dapat berubah bergantung
+pada sudut yang sedang diperhatikan.
+</div>
+</section>
+
+<!-- 3 -->
+
+<section class="content-card" id="enam-fungsi">
+<h2>3. Enam Fungsi Trigonometri</h2>
+
+<p>
+Terdapat enam fungsi utama dalam trigonometri.
+</p>
+
+<h3>A. Sinus (sin)</h3>
+<p>Perbandingan sisi depan dengan sisi miring.</p>
+<div class="formula">
+\[
+\sin\theta=\frac{\text{sisi depan}}{\text{sisi miring}}
+\]
+</div>
+
+<h3>B. Cosinus (cos)</h3>
+<p>Perbandingan sisi samping dengan sisi miring.</p>
+<div class="formula">
+\[
+\cos\theta=\frac{\text{sisi samping}}{\text{sisi miring}}
+\]
+</div>
+
+<h3>C. Tangen (tan)</h3>
+<p>Perbandingan sisi depan dengan sisi samping.</p>
+<div class="formula">
+\[
+\tan\theta=\frac{\text{sisi depan}}{\text{sisi samping}}
+\]
+</div>
+
+<h3>D. Cotangen (cot)</h3>
+<p>Perbandingan sisi samping dengan sisi depan.</p>
+<div class="formula">
+\[
+\cot\theta=\frac{\text{sisi samping}}{\text{sisi depan}}
+\]
+</div>
+
+<h3>E. Secan (sec)</h3>
+<p>Perbandingan sisi miring dengan sisi samping.</p>
+<div class="formula">
+\[
+\sec\theta=\frac{\text{sisi miring}}{\text{sisi samping}}
+\]
+</div>
+
+<h3>F. Cosecan (cosec)</h3>
+<p>Perbandingan sisi miring dengan sisi depan.</p>
+<div class="formula">
+\[
+\cosec\theta=\frac{\text{sisi miring}}{\text{sisi depan}}
+\]
+</div>
+</section>
+
+<!-- 4 -->
+
+<section class="content-card" id="sudut-istimewa">
+<h2>4. Sudut-Sudut Istimewa</h2>
+
+<p>
+Sudut istimewa merupakan sudut yang mempunyai
+nilai trigonometri tertentu sehingga dapat
+dihitung tanpa kalkulator.
+</p>
+
+<p>
+Enam sudut yang dipelajari adalah 0°, 30°, 45°,
+60°, 90°, dan 180°.
+</p>
+
+<div class="table-wrap">
+<table>
+<tr>
+<th>Fungsi</th>
+<th>0°</th>
+<th>30°</th>
+<th>45°</th>
+<th>60°</th>
+<th>90°</th>
+<th>180°</th>
+</tr>
+<tr>
+<td>sin</td>
+<td>0</td><td>1/2</td><td>√2/2</td>
+<td>√3/2</td><td>1</td><td>0</td>
+</tr>
+<tr>
+<td>cos</td>
+<td>1</td><td>√3/2</td><td>√2/2</td>
+<td>1/2</td><td>0</td><td>-1</td>
+</tr>
+<tr>
+<td>tan</td>
+<td>0</td><td>√3/3</td><td>1</td>
+<td>√3</td><td>Tidak terdefinisi</td><td>0</td>
+</tr>
+<tr>
+<td>cot</td>
+<td>Tidak terdefinisi</td><td>√3</td><td>1</td>
+<td>√3/3</td><td>0</td><td>Tidak terdefinisi</td>
+</tr>
+<tr>
+<td>sec</td>
+<td>1</td><td>2√3/3</td><td>√2</td>
+<td>2</td><td>Tidak terdefinisi</td><td>-1</td>
+</tr>
+<tr>
+<td>cosec</td>
+<td>Tidak terdefinisi</td><td>2</td><td>√2</td>
+<td>2√3/3</td><td>1</td><td>Tidak terdefinisi</td>
+</tr>
+</table>
+</div>
+
+<div class="note">
+Nilai tidak terdefinisi terjadi ketika perhitungan
+menghasilkan pembagian dengan nol.
+</div>
+</section>
+
+<!-- 5 -->
+
+<section class="content-card" id="identitas">
+<h2>5. Hubungan dan Identitas Trigonometri</h2>
+
+<div class="formula">
+\[
+\tan\theta=\frac{\sin\theta}{\cos\theta}
+\]
+\[
+\cot\theta=\frac{\cos\theta}{\sin\theta}
+\]
+\[
+\sec\theta=\frac{1}{\cos\theta}
+\]
+\[
+\cosec\theta=\frac{1}{\sin\theta}
+\]
+</div>
+
+<h3>Identitas Pythagoras</h3>
+
+<div class="formula">
+\[
+\sin^2\theta+\cos^2\theta=1
+\]
+\[
+1+\tan^2\theta=\sec^2\theta
+\]
+\[
+1+\cot^2\theta=\cosec^2\theta
+\]
+</div>
+
+<div class="example">
+<b>Contoh:</b> Jika sin θ = 3/5 dan θ sudut lancip,
+tentukan cos θ.
+
+\[
+\sin^2\theta+\cos^2\theta=1
+\]
+\[
+\frac9{25}+\cos^2\theta=1
+\]
+\[
+\cos^2\theta=\frac{16}{25}
+\]
+\[
+\cos\theta=\frac45
+\]
+
+Jadi, cos θ = 4/5.
+</div>
+</section>
+
+<!-- 6 -->
+
+<section class="content-card" id="lingkaran-satuan">
+<h2>6. Lingkaran Satuan</h2>
+
+<p>
+Lingkaran satuan adalah lingkaran dengan jari-jari
+satu satuan dan berpusat di titik (0,0).
+Lingkaran ini digunakan untuk memahami nilai
+trigonometri berdasarkan sudut.
+</p>
+
+<div class="formula">
+\[
+x=\cos\theta,\qquad y=\sin\theta
+\]
+\[
+x^2+y^2=1
+\]
+</div>
+
+<p>
+Koordinat titik pada lingkaran satuan dapat ditulis
+sebagai (cos θ, sin θ).
+</p>
+</section>
+
+<!-- 7 -->
+
+<section class="content-card" id="kuadran-trigonometri">
+<h2>7. Kuadran Trigonometri</h2>
+
+<p>Bidang koordinat dibagi menjadi empat kuadran.</p>
+
+<div class="table-wrap">
+<table>
+<tr><th>Kuadran</th><th>Rentang Sudut</th><th>Fungsi Positif</th></tr>
+<tr><td>I</td><td>0°–90°</td><td>Semua fungsi</td></tr>
+<tr><td>II</td><td>90°–180°</td><td>Sinus dan cosecan</td></tr>
+<tr><td>III</td><td>180°–270°</td><td>Tangen dan cotangen</td></tr>
+<tr><td>IV</td><td>270°–360°</td><td>Cosinus dan secan</td></tr>
+</table>
+</div>
+
+<div class="note">
+Cara mengingat: Kuadran I semua positif, kuadran II
+sinus positif, 

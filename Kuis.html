@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelola Kuis & Latihan | NEXORA MATHVERSE</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f5f5ff;
+    color: #505477;
+    padding: 25px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+header {
+    background: linear-gradient(120deg, #dce9ff, #eadfff, #fce5f1);
+    padding: 35px 20px;
+    border-radius: 22px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    color: #7189d8;
+    margin-bottom: 10px;
+}
+
+.back {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: #7189d8;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    border: 1px solid #e1e5ff;
+    box-shadow: 0 4px 15px #deddf0;
+}
+
+h2 {
+    color: #7189d8;
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: bold;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dfe3ff;
+    border-radius: 12px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: #8c9de0;
+}
+
+textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 12px;
+    background: #8498df;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+button:hover {
+    opacity: .85;
+}
+
+.btn-edit {
+    background: #91a9d9;
+}
+
+.btn-hapus {
+    background: #e58d9c;
+    margin-left: 5px;
+}
+
+.btn-batal {
+    background: #aaa;
+    margin-left: 5px;
+}
+
+.media-filter {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.kuis-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.kuis-card {
+    background: linear-gradient(145deg, #f8f8ff, #fdf1f8);
+    border: 1px solid #e1e5ff;
+    padding: 20px;
+    border-radius: 18px;
+    transition: .3s;
+}
+
+.kuis-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px #deddf0;
+}
+
+.kuis-card h3 {
+    color: #7189d8;
+    margin-bottom: 10px;
+}
+
+.kuis-card p {
+    line-height: 1.6;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.kuis-card a {
+    display: inline-block;
+    color: #7189d8;
+    font-weight: bold;
+    text-decoration: none;
+    margin-top: 8px;
+}
+
+.badge-kategori {
+    display: inline-block;
+    background: #e8eaff;
+    color: #7189d8;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.info {
+    color: #8588a5;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    body {
+        padding: 14px;
+    }
+
+    .media-filter {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>🎯 Kuis & Latihan</h1>
+    <p>NEXORA MATHVERSE</p>
+    <p>Explore Your Mathematical Universe</p>
+</header>
+
+<a href="dashboard.html" class="back">← Kembali ke Dashboard</a>
+
+<section class="panel">
+    <h2>✨ Tambahkan Tautan Kuis</h2>
+
+    <label>Judul Kuis</label>
+    <input type="text" id="judulKuis" placeholder="Contoh: Kuis Baris dan Deret">
+
+    <label>Deskripsi</label>
+    <textarea id="deskripsiKuis" placeholder="Tuliskan deskripsi kuis..."></textarea>
+
+    <label>Kategori</label>
+    <select id="kategoriKuis">
+        <option value="">Pilih kategori</option>
+        <option value="Kuis Matematika">Kuis Matematika</option>
+        <option value="Latihan Soal">Latihan Soal</option>
+        <option value="Evaluasi">Evaluasi</option>
+        <option value="Permainan Edukasi">Permainan Edukasi</option>
+        <option value="Lainnya">Lainnya</option>
+    </select>
+
+    <label>Tautan Kuis</label>
+    <input type="url" id="tautanKuis" placeholder="https://...">
+
+    <button onclick="simpanKuis()">💾 Simpan Kuis</button>
+    <button class="btn-batal" onclick="batalEdit()">Batal</button>
+</section>
+
+<section class="panel">
+    <h2>📚 Daftar Kuis & Latihan</h2>
+
+    <div class="media-filter">
+        <input type="text" id="cariKuis" placeholder="🔍 Cari kuis...">
+
+        <select id="filterKategori">
+            <option value="semua">✨ Semua Kategori</option>
+            <option value="Kuis Matematika">Kuis Matematika</option>
+            <option value="Latihan Soal">Latihan Soal</option>
+            <option value="Evaluasi">Evaluasi</option>
+            <option value="Permainan Edukasi">Permainan Edukasi</option>
+            <option value="Lainnya">Lainnya</option>
+        </select>
+    </div>
+
+    <div id="daftarKuis" class="kuis-grid"></div>
+</section>
+
+</div>
+
+<script>
+let semuaKuis = JSON.parse(
+    localStorage.getItem("tautanKuisNexora")
+) || [];
+
+let kuisSedangDiedit = null;
+
+function simpanData() {
+    localStorage.setItem(
+        "tautanKuisNexora",
+        JSON.stringify(semuaKuis)
+    );
+}
+
+function simpanKuis() {
+    const judul = document.getElementById("judulKuis").value.trim();
+    const deskripsi = document.getElementById("deskripsiKuis").value.trim();
+    const kategori = document.getElementById("kategoriKuis").value;
+    const tautan = document.getElementById("tautanKuis").value.trim();
+
+    if (!judul || !deskripsi || !kategori || !tautan) {
+        alert("Mohon lengkapi semua data kuis!");
+        return;
+    }
+
+    try {
+        const alamat = new URL(tautan);
+        if (!["http:", "https:"].includes(alamat.protocol)) {
+            throw new Error("Alamat tidak valid");
+        }
+    } catch {
+        alert("Masukkan tautan yang valid dan diawali https:// atau http://");
+        return;
+    }
+
+    const data = { judul, deskripsi, kategori, tautan };
+
+    if (kuisSedangDiedit !== null) {
+        semuaKuis[kuisSedangDiedit] = data;
+        alert("Tautan kuis berhasil diperbarui!");
+    } else {
+        semuaKuis.push(data);
+        alert("Tautan kuis berhasil ditambahkan!");
+    }
+
+    simpanData();
+    batalEdit();
+    tampilkanKuis();
+}
+
+function tampilkanKuis() {
+    const wadah = document.getElementById("daftarKuis");
+    const pencarian = document.getElementById("cariKuis").value.toLowerCase();
+    const filter = document.getElementById("filterKategori").value;
+
+    wadah.innerHTML = "";
+
+    const hasil = semuaKuis.filter(kuis => {
+        const cocokCari =
+            kuis.judul.toLowerCase().includes(pencarian) ||
+            kuis.deskripsi.toLowerCase().includes(pencarian);
+
+        const cocokKategori =
+            filter === "semua" || kuis.kategori === filter;
+
+        return cocokCari && cocokKategori;
+    });
+
+    if (hasil.length === 0) {
+        wadah.innerHTML = "<p class='info'>Belum ada kuis yang ditemukan.</p>";
+        return;
+    }
+
+    hasil.forEach(kuis => {
+        const index = semuaKuis.indexOf(kuis);
+
+        const kartu = document.createElement("div");
+        kartu.className = "kuis-card";
+
+        const judul = document.createElement("h3");
+        judul.textContent = "🎯 " + kuis.judul;
+
+        const kategori = document.createElement("span");
+        kategori.className = "badge-kategori";
+        kategori.textContent = kuis.kategori;
+
+        const deskripsi = document.createElement("p");
+        deskripsi.textContent = kuis.deskripsi;
+
+        const buka = document.createElement("a");
+        buka.href = kuis.tautan;
+        buka.target = "_blank";
+        buka.rel = "noopener noreferrer";
+        buka.textContent = "Buka Kuis →";
+
+        const edit = document.createElement("button");
+        edit.className = "btn-edit";
+        edit.textContent = "✏️ Edit";
+        edit.onclick = () => editKuis(index);
+
+        const hapus = document.createElement("button");
+        hapus.className = "btn-hapus";
+        hapus.textContent = "🗑️ Hapus";
+        hapus.onclick = () => hapusKuis(index);
+
+        kartu.append(judul, kategori, deskripsi, buka, document.createElement("br"), edit, hapus);
+        wadah.appendChild(kartu);
+    });
+}
+
+function editKuis(index) {
+    const kuis = semuaKuis[index];
+
+    document.getElementById("judulKuis").value = kuis.judul;
+    document.getElementById("deskripsiKuis").value = kuis.deskripsi;
+    document.getElementById("kategoriKuis").value = kuis.kategori;
+    document.getElementById("tautanKuis").value = kuis.tautan;
+
+    kuisSedangDiedit = index;
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function hapusKuis(index) {
+    if (confirm("Yakin ingin menghapus tautan kuis ini?")) {
+        semuaKuis.splice(index, 1);
+        simpanData();
+        tampilkanKuis();
+    }
+}
+
+function batalEdit() {
+    kuisSedangDiedit = null;
+
+    document.getElementById("judulKuis").value = "";
+    document.getElementById("deskripsiKuis").value = "";
+    document.getElementById("kategoriKuis").value = "";
+    document.getElementById("tautanKuis").value = "";
+}
+
+document.getElementById("cariKuis").addEventListener("input", tampilkanKuis);
+document.getElementById("filterKategori").addEventListener("change", tampilkanKuis);
+
+tampilkanKuis();
+</script>
+
+</body>
+</html>

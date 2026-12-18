@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelola Media | NEXORA MATHVERSE</title>
+
+<style>
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#edf4ff,#f5edff,#fff0f5);
+    color: #555775;
+    min-height: 100vh;
+    padding: 30px 18px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.back {
+    display: inline-block;
+    color: #7189d8;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #7189d8;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #8585a5;
+    line-height: 1.7;
+}
+
+.panel {
+    background: rgba(255,255,255,.92);
+    border: 1px solid #e1e5ff;
+    border-radius: 22px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 6px 20px rgba(150,150,200,.12);
+}
+
+.panel h2 {
+    color: #7189d8;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.full {
+    grid-column: 1/-1;
+}
+
+label {
+    font-weight: 600;
+    font-size: 14px;
+    color: #686d9b;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #dfe3ff;
+    border-radius: 12px;
+    background: white;
+    color: #555775;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #9aa9e5;
+    box-shadow: 0 0 8px #e0e5ff;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.hint {
+    font-size: 12px;
+    color: #9293ad;
+    line-height: 1.6;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+button {
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    opacity: .88;
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: #8298dc;
+    color: white;
+}
+
+.btn-secondary {
+    background: #eeeeFA;
+    color: #7185cf;
+}
+
+.btn-edit {
+    background: #e6efff;
+    color: #617dc7;
+}
+
+.btn-delete {
+    background: #ffe8ef;
+    color: #c56c8c;
+}
+
+.filter-area {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.media-list {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 20px;
+}
+
+.media-item {
+    background: white;
+    border: 1px solid #e1e5ff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(150,150,200,.12);
+}
+
+.preview {
+    height: 185px;
+    background: #f1f3ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #8993c3;
+    font-size: 40px;
+}
+
+.preview img,
+.preview video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.info {
+    padding: 16px;
+}
+
+.info h3 {
+    color: #7185cf;
+    font-size: 16px;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.info p {
+    color: #8585a5;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.category {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #eaf0ff;
+    color: #7185cf;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.category.video {
+    background: #fceaf3;
+    color: #b76b91;
+}
+
+.item-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.item-actions button {
+    flex: 1;
+    padding: 9px;
+    font-size: 12px;
+}
+
+.empty {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 35px 15px;
+    border: 1px dashed #cbd3f2;
+    border-radius: 18px;
+    background: white;
+    color: #8585a5;
+    line-height: 1.8;
+}
+
+.message {
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.success {
+    color: #539b83;
+}
+
+.error {
+    color: #c56c8c;
+}
+
+footer {
+    text-align: center;
+    margin-top: 35px;
+    color: #9999b2;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+@media(max-width:850px) {
+    .media-list {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:600px) {
+    .form-grid,
+    .filter-area,
+    .media-list {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<a href="dashboard.html" class="back">← Kembali ke Dashboard</a>
+
+<header>
+    <h1>🖼️ Kelola Media Pembelajaran</h1>
+    <p>Tambah, edit, dan kelola media NEXORA MATHVERSE.</p>
+</header>
+
+<section class="panel">
+
+    <h2 id="judulForm">✨ Tambah Media Baru</h2>
+
+    <form id="formMedia">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="judulMedia">Judul Media</label>
+                <input id="judulMedia" type="text"
+                    placeholder="Masukkan judul media" required>
+            </div>
+
+            <div class="form-group">
+                <label for="kategoriMedia">Kategori Media</label>
+                <select id="kategoriMedia">
+                    <option value="infografis">Infografis</option>
+                    <option value="video">Video Pembelajaran</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="jenisMedia">Jenis Media</label>
+                <select id="jenisMedia">
+                    <option value="gambar">Gambar</option>
+                    <option value="video">Video</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="fileMedia">Unggah File</label>
+                <input id="fileMedia" type="file" accept="image/*">
+                <span class="hint" id="petunjukFile">
+                    Pilih gambar dari perangkat.
+                </span>
+            </div>
+
+            <div class="form-group full">
+                <label for="tautanMedia">Tautan Media (Opsional)</label>
+                <input id="tautanMedia" type="url"
+                    placeholder="https://...">
+                <span class="hint">
+                    Bisa menggunakan tautan gambar atau video YouTube.
+                </span>
+            </div>
+
+            <div class="form-group full">
+                <label for="deskripsiMedia">Deskripsi Media</label>
+                <textarea id="deskripsiMedia"
+                    placeholder="Tuliskan deskripsi media..."></textarea>
+            </div>
+
+        </div>
+
+        <div class="button-group">
+            <button type="submit" class="btn-primary" id="tombolSimpan">
+                + Tambahkan Media
+            </button>
+
+            <button type="button" class="btn-secondary"
+                id="tombolBatal" hidden>
+                Batal Edit
+            </button>
+        </div>
+
+        <div id="pesanForm" class="message"></div>
+
+    </form>
+</section>
+
+<section class="panel">
+
+    <h2>📚 Daftar Media Tersimpan</h2>
+
+    <div class="filter-area">
+        <input type="search" id="cariMedia"
+            placeholder="🔍 Cari media...">
+
+        <select id="filterKategori">
+            <option value="semua">Semua Kategori</option>
+            <option value="infografis">Infografis</option>
+            <option value="video">Video Pembelajaran</option>
+        </select>
+    </div>
+
+    <div id="daftarMedia" class="media-list">
+        <div class="empty">Memuat media...</div>
+    </div>
+
+</section>
+
+<footer>
+    © 2026 NEXORA MATHVERSE<br>
+    Explore My Mathematical Universe ☁️
+</footer>
+
+</div>
+
+<script>
+"use strict";
+
+const DB_NAME = "NexoraMediaDB";
+const DB_VERSION = 3;
+const STORE_NAME = "media";
+
+let db = null;
+let semuaMedia = [];
+let idEdit = null;
+let alamatSementara = [];
+
+const form = document.getElementById("formMedia");
+const judul = document.getElementById("judulMedia");
+const kategori = document.getElementById("kategoriMedia");
+const jenis = document.getElementById("jenisMedia");
+const file = document.getElementById("fileMedia");
+const tautan = document.getElementById("tautanMedia");
+const deskripsi = document.getElementById("deskripsiMedia");
+const tombolSimpan = document.getElementById("tombolSimpan");
+const tombolBatal = document.getElementById("tombolBatal");
+const judulForm = document.getElementById("judulForm");
+const daftar = document.getElementById("daftarMedia");
+const pesan = document.getElementById("pesanForm");
+
+function bukaDatabase() {
+    return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+        request.onupgradeneeded = event => {
+            const database = event.target.result;
+            if (!database.objectStoreNames.contains(STORE_NAME)) {
+                database.createObjectStore(STORE_NAME, {
+                    keyPath: "id",
+                    autoIncrement: true
+                });
+            }
+        };
+
+        request.onsuccess = () => {
+            db = request.result;
+
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+                db.close();
+                reject(new Error("Object store media tidak ditemukan."));
+                return;
+            }
+
+            resolve(db);
+        };
+
+        request.onerror = () => reject(request.error);
+
+        request.onblocked = () => {
+            reject(new Error(
+                "Database sedang digunakan tab lain. Tutup tab media lain lalu muat ulang."
+            ));
+        };
+    });
+}
+
+function tampilkanPesan(teks, tipe) {
+    pesan.textContent = teks;
+    pesan.className = "message " + (tipe || "");
+}
+
+function aturKategori() {
+    if (kategori.value === "infografis") {
+        jenis.value = "gambar";
+        file.accept = "image/*";
+        document.getElementById("petunjukFile").textContent =
+            "Pilih gambar dari perangkat.";
+    } else {
+        jenis.value = "video";
+        file.accept = "video/*";
+        document.getElementById("petunjukFile").textContent =
+            "Pilih video dari perangkat.";
+    }
+}
+
+function aturJenis() {
+    if (jenis.value === "gambar") {
+        file.accept = "image/*";
+        document.getElementById("petunjukFile").textContent =
+            "Pilih gambar dari perangkat.";
+    } else {
+        file.accept = "video/*";
+        document.getElementById("petunjukFile").textContent =
+            "Pilih video dari perangkat.";
+    }
+}
+
+kategori.addEventListener("change", aturKategori);
+jenis.addEventListener("change", aturJenis);
+
+function bacaSemuaData() {
+    return new Promise((resolve, reject) => {
+        const transaksi = db.transaction(STORE_NAME, "readonly");
+        const store = transaksi.objectStore(STORE_NAME);
+        const hasil = [];
+        const request = store.openCursor();
+
+        request.onsuccess = () => {
+            const cursor = request.result;
+
+            if (cursor) {
+                hasil.push({
+                    data: cursor.value,
+                    key: cursor.primaryKey
+                });
+                cursor.continue();
+            } else {
+                resolve(hasil);
+            }
+        };
+
+        request.onerror = () => reject(request.error);
+    });
+}
+
+function simpanKeDatabase(data, key) {
+    return new Promise((resolve, reject) => {
+        const transaksi = db.transaction(STORE_NAME, "readwrite");
+        const store = transaksi.objectStore(STORE_NAME);
+
+        try {
+            const keyPath = store.keyPath;
+            let request;
+
+            if (key !== undefined && key !== null) {
+                if (keyPath === null) {
+                    request = store.put(data, key);
+                } else if (typeof keyPath === "string") {
+                    data[keyPath] = key;
+                    request = store.put(data);
+                } else {
+                    throw new Error(
+                        "Database menggunakan kunci gabungan yang belum didukung."
+                    );
+                }
+            } else {
+                if (keyPath === null) {
+                    if (store.autoIncrement) {
+                        request = store.add(data);
+                    } else {
+                        request = store.add(data, Date.now());
+                    }
+                } else if (typeof keyPath === "string") {
+                    if (store.autoIncrement) {
+                        delete data[keyPath];
+                    } else {
+                        data[keyPath] = "media-" +
+                            Date.now() + "-" +
+                            Math.random().toString(36).slice(2);
+                    }
+
+                    request = store.add(data);
+                } else {
+                    throw new Error(
+                        "Database menggunakan kunci gabungan yang belum didukung."
+                    );
+                }
+            }
+
+            request.onerror = () => reject(request.error);
+            transaksi.oncomplete = () => resolve();
+            transaksi.onerror = () => reject(transaksi.error);
+            transaksi.onabort = () => reject(transaksi.error);
+        } catch (error) {
+            try {
+                transaksi.abort();
+            } catch (e) {}
+            reject(error);
+        }
+    });
+}
+
+function hapusDariDatabase(key) {
+    return new Promise((resolve, reject) => {
+        const transaksi = db.transaction(STORE_NAME, "readwrite");
+        const store = transaksi.objectStore(STORE_NAME);
+
+        const request = store.delete(key);
+
+        request.onerror = () => reject(request.error);
+        transaksi.oncomplete = () => resolve();
+        transaksi.onerror = () => reject(transaksi.error);
+        transaksi.onabort = () => reject(transaksi.error);
+    });
+}
+
+function bersihkanAlamat() {
+    alamatSementara.forEach(url => URL.revokeObjectURL(url));
+    alamatSementara = [];
+}
+
+function resetForm() {
+    idEdit = null;
+    form.reset();
+    aturKategori();
+    judulForm.textContent = "✨ Tambah Media Baru";
+    tombolSimpan.textContent = "+ Tambahkan Media";
+    tombolBatal.hidden = true;
+}
+
+function mulaiEdit(record) {
+    const item = record.data;
+    idEdit = record.key;
+
+    judul.value = item.judul || "";
+    kategori.value = item.kategori || (item.jenis === "video" ? "video" : "infografis");
+    aturKategori();
+    jenis.value = item.jenis || (kategori.value === "video" ? "video" : "gambar");
+    aturJenis();
+    file.value = "";
+    tautan.value = item.tautan || "";
+    deskripsi.value = item.deskripsi || "";
+
+    judulForm.textContent = "✏️ Edit Media";
+    tombolSimpan.textContent = "Simpan Perubahan";
+    tombolBatal.hidden = false;
+    tampilkanPesan("", "");
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+async function hapusMedia(key) {
+    try {
+        await hapusDariDatabase(key);
+        if (idEdit === key) {
+            resetForm();
+        }
+        await muatUlangMedia();
+        tampilkanPesan("Media berhasil dihapus.", "success");
+    } catch (error) {
+        console.error(error);
+        tampilkanPesan(error.message || "Gagal menghapus media.", "error");
+    }
+}
+
+function buatPreview(item) {
+    const preview = document.createElement("div");
+    preview.className = "preview";
+
+    const jenisItem = item.jenis || (item.kategori === "video" ? "video" : "gambar");
+
+    if (item.file instanceof Blob) {
+        const url = URL.createObjectURL(item.file);
+        alamatSementara.push(url);
+
+        if (jenisItem === "video") {
+            const vid = document.createElement("video");
+            vid.src = url;
+            vid.controls = true;
+            vid.preload = "metadata";
+            preview.appendChild(vid);
+        } else {
+            const img = document.createElement("img");
+            img.src = url;
+            img.alt = item.judul || "Preview Media";
+            preview.appendChild(img);
+        }
+    } else if (item.tautan) {
+        if (jenisItem === "video") {
+            preview.textContent = "🎬";
+        } else {
+            const img = document.createElement("img");
+            img.src = item.tautan;
+            img.alt = item.judul || "Preview Media";
+            img.onerror = () => {
+                preview.textContent = "🖼️";
+            };
+            preview.appendChild(img);
+        }
+    } else {
+        preview.textContent = jenisItem === "video" ? "🎬" : "🖼️";
+    }
+
+    return preview;
+}
+
+function tampilkanMedia() {
+    bersihkanAlamat();
+    daftar.innerHTML = "";
+
+    const kata = document.getElementById("cariMedia")
+        .value.toLowerCase().trim();
+
+    const filter = document.getElementById("filterKategori").value;
+
+    const hasil = semuaMedia.filter(record => {
+        const item = record.data || {};
+
+        const judulItem = String(item.judul || "").toLowerCase();
+        const deskripsiItem = String(item.deskripsi || "").toLowerCase();
+
+        const kategoriItem = item.kategori ||
+            (item.jenis === "video" ? "video" : "infografis");
+
+        return (
+            (judulItem.includes(kata) || deskripsiItem.includes(kata)) &&
+            (filter === "semua" || kategoriItem === filter)
+        );
+    });
+
+    if (!hasil.length) {
+        daftar.innerHTML = `
+            <div class="empty">
+                🌸 Belum ada media yang ditemukan.
+            </div>
+        `;
+        return;
+    }
+
+    hasil.forEach(record => {
+        const item = record.data || {};
+
+        const kartu = document.createElement("article");
+        kartu.className = "media-item";
+
+        const preview = buatPreview(item);
+
+        const info = document.createElement("div");
+        info.className = "info";
+
+        const kategoriItem = item.kategori ||
+            (item.jenis === "video" ? "video" : "infografis");
+
+        const badge = document.createElement("span");
+        badge.className = "category" + (kategoriItem === "video" ? " video" : "");
+        badge.textContent = kategoriItem === "video" ? "Video Pembelajaran" : "Infografis";
+
+        const judulEl = document.createElement("h3");
+        judulEl.textContent = item.judul || "Tanpa Judul";
+
+        const deskripsiEl = document.createElement("p");
+        deskripsiEl.textContent = item.deskripsi || "Tidak ada deskripsi.";
+
+        const actions = document.createElement("div");
+        actions.className = "item-actions";
+
+        const btnEdit = document.createElement("button");
+        btnEdit.type = "button";
+        btnEdit.className = "btn-edit";
+        btnEdit.textContent = "Edit";
+        btnEdit.addEventListener("click", () => mulaiEdit(record));
+
+        const btnHapus = document.createElement("button");
+        btnHapus.type = "button";
+        btnHapus.className = "btn-delete";
+        btnHapus.textContent = "Hapus";
+        btnHapus.addEventListener("click", () => hapusMedia(record.key));
+
+        actions.appendChild(btnEdit);
+        actions.appendChild(btnHapus);
+
+        info.appendChild(badge);
+        info.appendChild(judulEl);
+        info.appendChild(deskripsiEl);
+        info.appendChild(actions);
+
+        kartu.appendChild(preview);
+        kartu.appendChild(info);
+
+        daftar.appendChild(kartu);
+    });
+}
+
+async function muatUlangMedia() {
+    semuaMedia = await bacaSemuaData();
+    tampilkanMedia();
+}
+
+form.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const fileDipilih = file.files && file.files[0] ? file.files[0] : null;
+    const tautanInput = tautan.value.trim();
+
+    let dataLama = null;
+    if (idEdit !== null) {
+        const ditemukan = semuaMedia.find(r => r.key === idEdit);
+        if (ditemukan) {
+            dataLama = ditemukan.data;
+        }
+    }
+
+    const fileFinal = fileDipilih || (dataLama ? dataLama.file : null);
+    const tautanFinal = tautanInput || (fileDipilih ? "" : (dataLama ? dataLama.tautan : ""));
+
+    if (!fileFinal && !tautanFinal) {
+        tampilkanPesan("Unggah file atau isi tautan media terlebih dahulu.", "error");
+        return;
+    }
+
+    const dataBaru = {
+        judul: judul.value.trim(),
+        kategori: kategori.value,
+        jenis: jenis.value,
+        file: fileFinal || null,
+        tautan: tautanFinal || "",
+        deskripsi: deskripsi.value.trim(),
+        diperbaruiPada: new Date().toISOString()
+    };
+
+    try {
+        await simpanKeDatabase(dataBaru, idEdit);
+        const sedangEdit = idEdit !== null;
+        resetForm();
+        await muatUlangMedia();
+        tampilkanPesan(
+            sedangEdit ? "Media berhasil diperbarui." : "Media berhasil ditambahkan.",
+            "success"
+        );
+    } catch (error) {
+        console.error(error);
+        tampilkanPesan(error.message || "Gagal menyimpan media.", "error");
+    }
+});
+
+tombolBatal.addEventListener("click", () => {
+    resetForm();
+    tampilkanPesan("", "");
+});
+
+document.getElementById("cariMedia").addEventListener("input", tampilkanMedia);
+document.getElementById("filterKategori").addEventListener("change", tampilkanMedia);
+window.addEventListener("beforeunload", bersihkanAlamat);
+
+(async function init() {
+    try {
+        aturKategori();
+        await bukaDatabase();
+        await muatUlangMedia();
+    } catch (error) {
+        console.error(error);
+        daftar.innerHTML = `
+            <div class="empty">
+                ${error.message || "Gagal menghubungkan ke penyimpanan media."}
+            </div>
+        `;
+    }
+})();
+</script>
+
+</body>
+</html>

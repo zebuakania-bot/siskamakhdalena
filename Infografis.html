@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografis Matematika | NEXORA MATHVERSE</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f5f7ff, #edf2ff, #f9efff);
+            color: #555879;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 45px 20px;
+            background: linear-gradient(120deg, #d9eaff, #e8ddff, #f5e5ff);
+            border-radius: 0 0 35px 35px;
+            box-shadow: 0 6px 20px #dcdcf0;
+        }
+
+        header .icon {
+            font-size: 40px;
+        }
+
+        header h1 {
+            color: #7185cf;
+            font-size: 32px;
+            margin: 12px 0;
+        }
+
+        header p {
+            color: #77799d;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 12px 20px;
+            background: white;
+            color: #7185cf;
+            border: 1px solid #dfe3ff;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 12px #e1e2f2;
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 35px 0 25px;
+        }
+
+        .section-title h2 {
+            color: #7185cf;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #777995;
+            line-height: 1.7;
+        }
+
+        .search-box {
+            display: block;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 30px;
+            padding: 14px 18px;
+            border: 1px solid #dfe3ff;
+            border-radius: 25px;
+            outline: none;
+            font-size: 14px;
+            background: white;
+            color: #555879;
+        }
+
+        .search-box:focus {
+            border-color: #9aa9e5;
+            box-shadow: 0 0 10px #e0e5ff;
+        }
+
+        .infographic-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .infographic-card {
+            background: white;
+            border: 1px solid #e1e5ff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px #dedff1;
+            transition: .3s;
+        }
+
+        .infographic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px #d0d3ed;
+        }
+
+        .infographic-card img {
+            display: block;
+            width: 100%;
+            height: 230px;
+            object-fit: contain;
+            background: #f4f5ff;
+            cursor: pointer;
+        }
+
+        .card-info {
+            padding: 18px;
+        }
+
+        .card-info h3 {
+            color: #7185cf;
+            font-size: 17px;
+            margin-bottom: 9px;
+        }
+
+        .card-info p {
+            color: #777995;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .empty-message {
+            grid-column: 1 / -1;
+            text-align: center;
+            background: white;
+            padding: 35px 20px;
+            border-radius: 20px;
+            border: 1px dashed #cbd3f2;
+            color: #8589b5;
+            line-height: 1.8;
+        }
+
+        .status-message {
+            text-align: center;
+            padding: 20px;
+            color: #8589b5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 15px;
+            color: #8585a5;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 850px) {
+            .infographic-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 550px) {
+            .infographic-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="icon">📊</div>
+        <h1>Infografis Matematika</h1>
+        <p>Discover Mathematics Through Visual Learning</p>
+    </header>
+
+    <main class="container">
+
+        <a href="media-pembelajaran.html" class="back-button">
+            ← Kembali ke Media Pembelajaran
+        </a>
+
+        <section class="section-title">
+            <h2>Explore Mathematical Infographics ✨</h2>
+            <p>
+                Kumpulan infografis matematika untuk membantu
+                memahami materi melalui tampilan visual.
+            </p>
+        </section>
+
+        <input
+            type="search"
+            id="cariInfografis"
+            class="search-box"
+            placeholder="🔍 Cari infografis..."
+        >
+
+        <div id="status" class="status-message">
+            Memuat infografis...
+        </div>
+
+        <section id="daftarInfografis" class="infographic-grid"></section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 NEXORA MATHVERSE</p>
+        <p>Learn Mathematics in a Creative Way ☁️</p>
+    </footer>
+
+    <script>
+        const NAMA_DATABASE = "NexoraMediaDB";
+        const VERSI_DATABASE = 3;
+
+        let semuaInfografis = [];
+        let alamatSementara = [];
+
+        const daftar = document.getElementById("daftarInfografis");
+        const status = document.getElementById("status");
+        const pencarian = document.getElementById("cariInfografis");
+
+        function bersihkanAlamat() {
+            alamatSementara.forEach(alamat => {
+                URL.revokeObjectURL(alamat);
+            });
+
+            alamatSementara = [];
+        }
+
+        function bukaDatabase() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(
+                    NAMA_DATABASE,
+                    VERSI_DATABASE
+                );
+
+                request.onsuccess = () => {
+                    resolve(request.result);
+                };
+
+                request.onerror = () => {
+                    reject(request.error);
+                };
+
+                request.onblocked = () => {
+                    reject(new Error(
+                        "Database sedang digunakan oleh halaman lain. Tutup tab admin media terlebih dahulu."
+                    ));
+                };
+            });
+        }
+
+        async function ambilInfografis() {
+            try {
+                status.textContent = "Memuat infografis...";
+
+                const db = await bukaDatabase();
+
+                if (!db.objectStoreNames.contains("media")) {
+                    db.close();
+                    throw new Error("Tempat penyimpanan media tidak ditemukan.");
+                }
+
+                const transaksi = db.transaction("media", "readonly");
+                const penyimpanan = transaksi.objectStore("media");
+                const request = penyimpanan.getAll();
+
+                request.onsuccess = () => {
+                    semuaInfografis = request.result.filter(item =>
+                        String(item.jenis || "").toLowerCase() === "gambar"
+                    );
+
+                    db.close();
+                    tampilkanInfografis();
+                };
+
+                request.onerror = () => {
+                    db.close();
+                    status.textContent = "Gagal membaca data infografis.";
+                };
+
+            } catch (error) {
+                console.error(error);
+                status.textContent = error.message ||
+                    "Tidak dapat menghubungkan ke penyimpanan media.";
+            }
+        }
+
+        function tampilkanInfografis() {
+            bersihkanAlamat();
+            daftar.innerHTML = "";
+
+            const kataKunci = pencarian.value.toLowerCase().trim();
+
+            const hasil = semuaInfografis.filter(item => {
+                const judul = (item.judul || "").toLowerCase();
+                const deskripsi = (item.deskripsi || "").toLowerCase();
+
+                return judul.includes(kataKunci) ||
+                       deskripsi.includes(kataKunci);
+            });
+
+            status.textContent = "";
+
+            if (hasil.length === 0) {
+                daftar.innerHTML = `
+                    <div class="empty-message">
+                        <h3>🌸 Belum Ada Infografis</h3>
+                        <p>
+                            Unggah gambar melalui halaman
+                            Kelola Media untuk menampilkannya di sini.
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            hasil.forEach(item => {
+                const kartu = document.createElement("article");
+                kartu.className = "infographic-card";
+
+                const gambar = document.createElement("img");
+                gambar.alt = item.judul || "Infografis matematika";
+
+                let sumberGambar = "";
+
+                if (item.file instanceof Blob) {
+                    sumberGambar = URL.createObjectURL(item.file);
+                    alamatSementara.push(sumberGambar);
+                } else if (item.tautan) {
+                    sumberGambar = item.tautan;
+                }
+
+                if (sumberGambar) {
+                    gambar.src = sumberGambar;
+                    gambar.addEventListener("click", () => {
+                        window.open(sumberGambar, "_blank");
+                    });
+                } else {
+                    gambar.alt = "File gambar tidak tersedia";
+                }
+
+                const informasi = document.createElement("div");
+                informasi.className = "card-info";
+
+                const judul = document.createElement("h3");
+                judul.textContent = item.judul || "Infografis Matematika";
+
+                const deskripsi = document.createElement("p");
+                deskripsi.textContent = item.deskripsi || "Tidak ada deskripsi.";
+
+                informasi.appendChild(judul);
+                informasi.appendChild(deskripsi);
+
+                kartu.appendChild(gambar);
+                kartu.appendChild(informasi);
+
+                daftar.appendChild(kartu);
+            });
+        }
+
+        pencarian.addEventListener("input", tampilkanInfografis);
+
+        window.addEventListener("beforeunload", bersihkanAlamat);
+
+        ambilInfografis();
+    </script>
+
+</body>
+</html>

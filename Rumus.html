@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Rumus | NEXORA MATHVERSE</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f5f5ff;
+            color: #4d5275;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #7189d8;
+            text-align: center;
+        }
+
+        .form-box, .content-card {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 18px;
+            box-shadow: 0 4px 15px #deddf0;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dce0fa;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 11px 18px;
+            margin: 12px 5px 0 0;
+            border: none;
+            border-radius: 10px;
+            background: #8299df;
+            color: white;
+            cursor: pointer;
+        }
+
+        .hapus {
+            background: #e58d9c;
+        }
+
+        .isi-rumus {
+            white-space: pre-wrap;
+            font-size: 20px;
+            line-height: 1.8;
+        }
+
+        .simbol button {
+            background: #e8eaff;
+            color: #586aaf;
+            font-size: 18px;
+            margin: 4px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>∑ Kelola Rumus</h1>
+
+    <p style="text-align:center;">
+        NEXORA MATHVERSE — Explore My Mathematical Universe
+    </p>
+
+    <div class="form-box">
+
+        <h2>✏️ Tambahkan Rumus</h2>
+
+        <label>Judul Rumus</label>
+        <input type="text" id="judulRumus"
+               placeholder="Masukkan judul rumus">
+
+        <label>Isi Rumus</label>
+        <textarea id="isiRumus"
+                  placeholder="Tuliskan rumus matematika"></textarea>
+
+        <p><b>Simbol Matematika</b></p>
+
+        <div class="simbol">
+            <button type="button" onclick="tambahSimbol('²')">x²</button>
+            <button type="button" onclick="tambahSimbol('³')">x³</button>
+            <button type="button" onclick="tambahSimbol('√')">√</button>
+            <button type="button" onclick="tambahSimbol('½')">½</button>
+            <button type="button" onclick="tambahSimbol('π')">π</button>
+            <button type="button" onclick="tambahSimbol('∑')">∑</button>
+            <button type="button" onclick="tambahSimbol('∫')">∫</button>
+            <button type="button" onclick="tambahSimbol('∞')">∞</button>
+            <button type="button" onclick="tambahSimbol('θ')">θ</button>
+            <button type="button" onclick="tambahSimbol('Δ')">Δ</button>
+            <button type="button" onclick="tambahSimbol('≠')">≠</button>
+            <button type="button" onclick="tambahSimbol('≤')">≤</button>
+            <button type="button" onclick="tambahSimbol('≥')">≥</button>
+        </div>
+
+        <button type="button" onclick="tambahRumus()">
+            ➕ Tambahkan Rumus
+        </button>
+
+        <button type="button" onclick="batalEditRumus()">
+            Batal Edit
+        </button>
+
+    </div>
+
+    <h2>📚 Daftar Rumus</h2>
+    <div id="daftarRumus"></div>
+
+    <button type="button" onclick="location.href='dashboard.html'">
+        ← Kembali ke Dashboard
+    </button>
+
+</div>
+
+<script>
+    let semuaRumus = JSON.parse(
+        localStorage.getItem("rumusNexora")
+    ) || [];
+
+    let rumusSedangDiedit = null;
+
+    function simpanRumus() {
+        localStorage.setItem(
+            "rumusNexora",
+            JSON.stringify(semuaRumus)
+        );
+    }
+
+    function tambahSimbol(simbol) {
+        const kolom = document.getElementById("isiRumus");
+        const awal = kolom.selectionStart;
+        const akhir = kolom.selectionEnd;
+
+        kolom.value =
+            kolom.value.substring(0, awal) +
+            simbol +
+            kolom.value.substring(akhir);
+
+        kolom.focus();
+        kolom.selectionStart = kolom.selectionEnd =
+            awal + simbol.length;
+    }
+
+    function tambahRumus() {
+        const judul = document.getElementById("judulRumus").value.trim();
+        const isi = document.getElementById("isiRumus").value.trim();
+
+        if (!judul || !isi) {
+            alert("Mohon lengkapi semua data rumus!");
+            return;
+        }
+
+        const data = { judul, isi };
+
+        if (rumusSedangDiedit !== null) {
+            semuaRumus[rumusSedangDiedit] = data;
+            alert("Rumus berhasil diperbarui!");
+        } else {
+            semuaRumus.push(data);
+            alert("Rumus berhasil ditambahkan!");
+        }
+
+        simpanRumus();
+        batalEditRumus();
+        tampilkanRumus();
+    }
+
+    function tampilkanRumus() {
+        const daftar = document.getElementById("daftarRumus");
+        daftar.innerHTML = "";
+
+        semuaRumus.forEach((rumus, index) => {
+            const kartu = document.createElement("div");
+            kartu.className = "content-card";
+
+            const judul = document.createElement("h3");
+            judul.textContent = rumus.judul;
+
+            const isi = document.createElement("p");
+            isi.className = "isi-rumus";
+            isi.textContent = rumus.isi;
+
+            const edit = document.createElement("button");
+            edit.textContent = "✏️ Edit";
+            edit.onclick = () => editRumus(index);
+
+            const hapus = document.createElement("button");
+            hapus.textContent = "🗑️ Hapus";
+            hapus.className = "hapus";
+            hapus.onclick = () => hapusRumus(index);
+
+            kartu.append(judul, isi, edit, hapus);
+            daftar.appendChild(kartu);
+        });
+
+        if (semuaRumus.length === 0) {
+            daftar.textContent = "Belum ada rumus yang ditambahkan.";
+        }
+    }
+
+    function editRumus(index) {
+        rumusSedangDiedit = index;
+
+        document.getElementById("judulRumus").value =
+            semuaRumus[index].judul;
+
+        document.getElementById("isiRumus").value =
+            semuaRumus[index].isi;
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function hapusRumus(index) {
+        if (confirm("Apakah kamu yakin ingin menghapus rumus ini?")) {
+            semuaRumus.splice(index, 1);
+            simpanRumus();
+            tampilkanRumus();
+        }
+    }
+
+    function batalEditRumus() {
+        rumusSedangDiedit = null;
+        document.getElementById("judulRumus").value = "";
+        document.getElementById("isiRumus").value = "";
+    }
+
+    tampilkanRumus();
+</script>
+
+</body>
+</html>

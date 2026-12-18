@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kelompok 5 | NEXORA MATHVERSE</title>
+
+<script>
+window.MathJax = {
+    tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+    }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5ff;
+    color: #343653;
+    line-height: 1.8;
+}
+
+header {
+    background: linear-gradient(135deg, #dce9ff, #eadfff, #f8e4f2);
+    padding: 45px 20px;
+    text-align: center;
+    border-radius: 0 0 30px 30px;
+}
+
+header h1 {
+    color: #5369ad;
+    font-size: 30px;
+}
+
+header h2 {
+    color: #687dc4;
+    border: none;
+}
+
+header p {
+    color: #62658b;
+}
+
+.container {
+    width: 92%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+/* NAVIGASI */
+
+.navigation {
+    background: white;
+    padding: 20px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px #deddf0;
+    border: 1px solid #e1e5ff;
+}
+
+.navigation h2 {
+    font-size: 19px;
+    color: #687dc4;
+    border: none;
+    margin-bottom: 12px;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.nav-links a {
+    background: #edf0ff;
+    color: #6478b9;
+    text-decoration: none;
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    background: #8296d8;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* KARTU MATERI */
+
+.content-card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 20px;
+    border: 1px solid #e1e5ff;
+    box-shadow: 0 5px 18px #deddf0;
+    scroll-margin-top: 20px;
+}
+
+.content-card h2 {
+    color: #687dc4;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #e6e9ff;
+    padding-bottom: 8px;
+}
+
+h3 {
+    color: #8172bd;
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+p {
+    margin-bottom: 12px;
+    text-align: justify;
+}
+
+ul, ol {
+    margin: 10px 0 15px 25px;
+}
+
+li {
+    margin-bottom: 7px;
+}
+
+.technology-card {
+    background: linear-gradient(135deg, #f0f4ff, #f8efff);
+    padding: 18px;
+    margin: 15px 0;
+    border-radius: 15px;
+    border: 1px solid #e4e3ff;
+}
+
+.technology-card h3 {
+    margin-top: 0;
+}
+
+.highlight {
+    background: #f0f3ff;
+    border-left: 5px solid #8b9fe0;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.example {
+    background: #f8f1ff;
+    padding: 16px;
+    border-radius: 12px;
+    margin: 15px 0;
+}
+
+.formula {
+    background: #edf5ff;
+    padding: 16px;
+    border-radius: 12px;
+    margin: 15px 0;
+    text-align: center;
+    overflow-x: auto;
+}
+
+/* KUIS */
+
+.quiz-question {
+    background: #f7f5ff;
+    padding: 20px;
+    border-radius: 15px;
+    margin: 20px 0;
+    border: 1px solid #e5e2ff;
+}
+
+.quiz-question h3 {
+    margin-top: 0;
+}
+
+.quiz-options {
+    display: grid;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.option-button {
+    width: 100%;
+    text-align: left;
+    padding: 12px 15px;
+    border: 1px solid #dce1fa;
+    background: white;
+    color: #424665;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.option-button:hover:not(:disabled) {
+    background: #e9edff;
+    border-color: #8296d8;
+}
+
+.option-button:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.option-button.correct {
+    background: #e4f7e9;
+    border-color: #65b77b;
+    color: #236b37;
+}
+
+.option-button.wrong {
+    background: #ffe9e9;
+    border-color: #df8888;
+    color: #a13c3c;
+}
+
+.feedback {
+    display: none;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 12px;
+}
+
+.feedback.correct-feedback {
+    display: block;
+    background: #eaf8ed;
+    border-left: 5px solid #65b77b;
+}
+
+.feedback.wrong-feedback {
+    display: block;
+    background: #fff0f0;
+    border-left: 5px solid #df8888;
+}
+
+.score-box {
+    background: linear-gradient(135deg, #e4ecff, #f4eaff);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.score-box h3 {
+    margin-top: 0;
+}
+
+#nilai {
+    font-size: 32px;
+    font-weight: bold;
+    color: #647bc0;
+}
+
+.reset-button {
+    background: #a18bd0;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.reset-button:hover {
+    background: #8570b7;
+}
+
+/* TOMBOL KEMBALI */
+
+.back-dashboard {
+    display: inline-block;
+    background: #8296d8;
+    color: white;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 12px;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.back-dashboard:hover {
+    background: #657bbf;
+    transform: translateY(-3px);
+}
+
+.source-list a {
+    color: #637bc2;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #77799b;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 24px;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .content-card {
+        padding: 18px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body data-kelompok="Kelompok 5">
+
+<header>
+    <h1>💻 KELOMPOK 5</h1>
+    <h2>Penerapan Matematika dalam Teknologi Informasi</h2>
+    <p>Menjelajahi hubungan matematika dengan teknologi modern di era digital</p>
+</header>
+
+<div class="container">
+
+<!-- NAVIGASI MATERI -->
+
+<nav class="navigation">
+    <h2>📚 Navigasi Materi</h2>
+
+    <div class="nav-links">
+        <a href="#pengertian">Pengertian</a>
+        <a href="#tujuan">Tujuan</a>
+        <a href="#konsep">Konsep Matematika</a>
+        <a href="#pemrograman">Pemrograman</a>
+        <a href="#ai">Kecerdasan Buatan</a>
+        <a href="#data">Analisis Data</a>
+        <a href="#keamanan">Keamanan Digital</a>
+        <a href="#telekomunikasi">Telekomunikasi</a>
+        <a href="#grafis">Grafis dan Game</a>
+        <a href="#navigasi">Navigasi</a>
+        <a href="#simulasi">Simulasi Teknik</a>
+        <a href="#fintech">Fintech</a>
+        <a href="#pendidikan">Pendidikan</a>
+        <a href="#manfaat">Manfaat</a>
+        <a href="#kesimpulan">Kesimpulan</a>
+        <a href="#contoh-soal">Contoh Soal</a>
+        <a href="#kuis">Kuis 15 Soal</a>
+        <a href="#referensi">Referensi</a>
+    </div>
+</nav>
+
+<!-- 1. PENGERTIAN -->
+
+<section class="content-card" id="pengertian">
+    <h2>1. Pendahuluan dan Pengertian</h2>
+
+    <p>
+        Matematika merupakan salah satu ilmu dasar yang memiliki peranan
+        penting dalam perkembangan teknologi informasi. Matematika tidak
+        hanya berkaitan dengan angka dan perhitungan, tetapi juga digunakan
+        untuk membangun logika, menyusun algoritma, mengolah data,
+        mengenali pola, dan mengembangkan berbagai sistem komputer.
+    </p>
+
+    <p>
+        Berbagai teknologi yang digunakan saat ini, seperti komputer,
+        telepon pintar, kecerdasan buatan, internet, aplikasi digital,
+        dan sistem navigasi, memanfaatkan konsep matematika dalam
+        proses kerjanya.
+    </p>
+
+    <div class="highlight">
+        <strong>Inti pembelajaran:</strong>
+        Matematika menjadi salah satu fondasi yang membantu manusia
+        merancang, mengembangkan, dan memahami teknologi modern.
+    </div>
+</section>
+
+<!-- 2. TUJUAN -->
+
+<section class="content-card" id="tujuan">
+    <h2>2. Tujuan Pembelajaran</h2>
+
+    <p>Setelah mempelajari materi ini, mahasiswa diharapkan mampu:</p>
+
+    <ol>
+        <li>Menjelaskan hubungan matematika dengan teknologi informasi.</li>
+        <li>Mengidentifikasi konsep matematika dalam pemrograman dan algoritma.</li>
+        <li>Memahami penggunaan matematika dalam kecerdasan buatan.</li>
+        <li>Menjelaskan peranan matematika dalam pengolahan dan analisis data.</li>
+        <li>Mengetahui penerapan matematika dalam keamanan digital.</li>
+        <li>Menjelaskan penggunaan matematika dalam grafis, permainan digital, dan navigasi.</li>
+        <li>Memahami pemanfaatan teknologi dalam pembelajaran matematika.</li>
+    </ol>
+</section>
+
+<!-- 3. KONSEP MATEMATIKA -->
+
+<section class="content-card" id="konsep">
+    <h2>3. Konsep Matematika sebagai Dasar Teknologi Informasi</h2>
+
+    <p>
+        Beberapa cabang matematika memiliki hubungan erat dengan
+        perkembangan teknologi informasi. Setiap cabang mempunyai
+        fungsi yang berbeda sesuai dengan kebutuhan teknologi.
+    </p>
+
+    <div class="technology-card">
+        <h3>A. Logika Matematika</h3>
+        <p>
+            Logika matematika digunakan untuk menyusun pernyataan,
+            menentukan kondisi, dan membantu komputer mengambil
+            keputusan berdasarkan aturan tertentu.
+        </p>
+        <div class="example">
+            <strong>Contoh:</strong>
+            Sebuah program menampilkan pesan berhasil apabila pengguna
+            memasukkan data yang sesuai dengan ketentuan.
+        </div>
+    </div>
+
+    <div class="technology-card">
+        <h3>B. Matematika Diskrit</h3>
+        <p>
+            Matematika diskrit mempelajari objek-objek yang terpisah,
+            seperti bilangan bulat, himpunan, relasi, fungsi,
+            kombinatorika, dan teori graf.
+        </p>
+        <p>
+            Konsep ini digunakan dalam struktur data, jaringan komputer,
+            basis data, dan pengembangan algoritma.
+        </p>
+    </div>
+
+    <div class="technology-card">
+        <h3>C. Aljabar dan Aljabar Linear</h3>
+        <p>
+            Aljabar dan aljabar linear digunakan untuk merepresentasikan
+            hubungan antarvariabel, mengolah informasi, serta melakukan
+            perhitungan menggunakan matriks dan vektor.
+        </p>
+        <div class="formula">
+            \[
+            A =
+            \begin{bmatrix}
+            2 & 3\\
+            4 & 5
+            \end{bmatrix}
+            \]
+        </div>
+        <p>
+            Matriks dapat digunakan sebagai salah satu bentuk
+            representasi data dalam proses komputasi.
+        </p>
+    </div>
+
+    <div class="technology-card">
+        <h3>D. Statistika dan Probabilitas</h3>
+        <p>
+            Statistika digunakan untuk mengumpulkan, menyajikan,
+            mengolah, dan menganalisis data. Probabilitas digunakan
+            untuk mempelajari kemungkinan terjadinya suatu peristiwa.
+        </p>
+        <p>
+            Kedua konsep ini berperan dalam analisis data dan
+            pengembangan kecerdasan buatan.
+        </p>
+    </div>
+
+    <div class="technology-card">
+        <h3>E. Geometri dan Kalkulus</h3>
+        <p>
+            Geometri berkaitan dengan bentuk, ukuran, posisi, jarak,
+            dan transformasi objek. Kalkulus digunakan untuk memahami
+            perubahan suatu besaran melalui konsep turunan dan integral.
+        </p>
+        <p>
+            Keduanya dapat ditemukan dalam grafis komputer, simulasi,
+            animasi, dan pemodelan teknologi.
+        </p>
+    </div>
+</section>
+
+<!-- 4. PEMROGRAMAN -->
+
+<section class="content-card" id="pemrograman">
+    <h2>4. Matematika dalam Komputasi dan Pemrograman</h2>
+
+    <p>
+        Komputer menjalankan instruksi berdasarkan algoritma.
+        Algoritma merupakan urutan langkah yang disusun secara
+        sistematis untuk menyelesaikan suatu permasalahan.
+    </p>
+
+    <p>
+        Matematika membantu menyusun logika, menentukan operasi
+        perhitungan, serta membangun langkah-langkah penyelesaian
+        masalah dalam program komputer.
+    </p>
+
+    <h3>Contoh penerapan</h3>
+    <ul>
+        <li>Kalkulator digital untuk melakukan operasi hitung.</li>
+        <li>Aplikasi kasir untuk menghitung total pembayaran.</li>
+        <li>Sistem informasi untuk mengolah dan menyimpan data.</li>
+        <li>Program komputer untuk menentukan hasil berdasarkan kondisi tertentu.</li>
+    </ul>
+
+    <div class="example">
+        <strong>Contoh algoritma menghitung luas persegi panjang:</strong>
+        <ol>
+            <li>Masukkan nilai panjang.</li>
+            <li>Masukkan nilai lebar.</li>
+            <li>Kalikan panjang dengan lebar.</li>
+            <li>Tampilkan hasil perhitungan.</li>
+        </ol>
+
+        <div class="formula">
+            \[
+            L = p \times l
+            \]
+            \[
+            L = 8 \times 4 = 32\text{ cm}^2
+            \]
+        </div>
+    </div>
+</section>
+
+<!-- 5. AI -->
+
+<section class="content-card" id="ai">
+    <h2>5. Matematika dalam Kecerdasan Buatan (Artificial Intelligence)</h2>
+
+    <p>
+        Kecerdasan buatan atau Artificial Intelligence (AI) merupakan
+        teknologi yang memungkinkan komputer melakukan tugas tertentu
+        dengan memanfaatkan data dan metode komputasi.
+    </p>
+
+    <p>
+        Matematika, statistika, probabilitas, aljabar linear, dan
+        kalkulus menjadi bagian penting dalam pengembangan teknologi AI.
+    </p>
+
+    <h3>Peranan matematika dalam AI</h3>
+    <ul>
+        <li><strong>Statistika:</strong> membantu menganalisis data.</li>
+        <li><strong>Probabilitas:</strong> membantu memperkirakan kemungkinan.</li>
+        <li><strong>Aljabar linear:</strong> digunakan dalam operasi matriks dan vektor.</li>
+        <li><strong>Kalkulus:</strong> membantu proses optimasi dalam model pembelajaran mesin.</li>
+    </ul>
+
+    <div class="example">
+        <strong>Contoh dalam kehidupan sehari-hari:</strong>
+        <ul>
+            <li>Aplikasi penerjemah bahasa.</li>
+            <li>Rekomendasi video dan musik.</li>
+            <li>Pengenalan wajah pada perangkat digital.</li>
+            <li>Asisten virtual d

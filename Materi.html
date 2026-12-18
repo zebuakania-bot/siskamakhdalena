@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Materi | NEXORA MATHVERSE</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f5f5ff;
+            color: #4d5275;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #7189d8;
+            text-align: center;
+        }
+
+        .form-box, .content-card {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 18px;
+            box-shadow: 0 4px 15px #deddf0;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dce0fa;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 11px 18px;
+            margin: 12px 5px 0 0;
+            border: none;
+            border-radius: 10px;
+            background: #8299df;
+            color: white;
+            cursor: pointer;
+        }
+
+        .hapus {
+            background: #e58d9c;
+        }
+
+        .materi-isi {
+            white-space: pre-wrap;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>📖 Kelola Materi</h1>
+    <p style="text-align:center;">
+        NEXORA MATHVERSE — Explore My Mathematical Universe
+    </p>
+
+    <div class="form-box">
+
+        <h2>✏️ Tambahkan Materi</h2>
+
+        <label>Judul Materi</label>
+        <input type="text" id="judulMateri"
+               placeholder="Masukkan judul materi">
+
+        <label>Isi Materi</label>
+        <textarea id="isiMateri"
+                  placeholder="Tuliskan isi materi di sini..."></textarea>
+
+        <button type="button" onclick="tambahMateri()">
+            ➕ Tambahkan Materi
+        </button>
+
+        <button type="button" onclick="batalEditMateri()">
+            Batal Edit
+        </button>
+
+    </div>
+
+    <h2>📚 Daftar Materi</h2>
+    <div id="daftarMateri"></div>
+
+    <button type="button" onclick="location.href='dashboard.html'">
+        ← Kembali ke Dashboard
+    </button>
+
+</div>
+
+<script>
+    let semuaMateri = JSON.parse(
+        localStorage.getItem("materiNexora")
+    ) || [];
+
+    let materiSedangDiedit = null;
+
+    function simpanMateri() {
+        localStorage.setItem(
+            "materiNexora",
+            JSON.stringify(semuaMateri)
+        );
+    }
+
+    function tambahMateri() {
+        const judul = document.getElementById("judulMateri").value.trim();
+        const isi = document.getElementById("isiMateri").value.trim();
+
+        if (!judul || !isi) {
+            alert("Mohon lengkapi semua data materi!");
+            return;
+        }
+
+        const data = { judul, isi };
+
+        if (materiSedangDiedit !== null) {
+            semuaMateri[materiSedangDiedit] = data;
+            alert("Materi berhasil diperbarui!");
+        } else {
+            semuaMateri.push(data);
+            alert("Materi berhasil ditambahkan!");
+        }
+
+        simpanMateri();
+        batalEditMateri();
+        tampilkanMateri();
+    }
+
+    function tampilkanMateri() {
+        const daftar = document.getElementById("daftarMateri");
+        daftar.innerHTML = "";
+
+        semuaMateri.forEach((materi, index) => {
+            const kartu = document.createElement("div");
+            kartu.className = "content-card";
+
+            const judul = document.createElement("h3");
+            judul.textContent = materi.judul;
+
+            const isi = document.createElement("p");
+            isi.className = "materi-isi";
+            isi.textContent = materi.isi;
+
+            const tombolEdit = document.createElement("button");
+            tombolEdit.textContent = "✏️ Edit";
+            tombolEdit.onclick = () => editMateri(index);
+
+            const tombolHapus = document.createElement("button");
+            tombolHapus.textContent = "🗑️ Hapus";
+            tombolHapus.className = "hapus";
+            tombolHapus.onclick = () => hapusMateri(index);
+
+            kartu.append(judul, isi, tombolEdit, tombolHapus);
+            daftar.appendChild(kartu);
+        });
+
+        if (semuaMateri.length === 0) {
+            daftar.textContent = "Belum ada materi yang ditambahkan.";
+        }
+    }
+
+    function editMateri(index) {
+        materiSedangDiedit = index;
+
+        document.getElementById("judulMateri").value =
+            semuaMateri[index].judul;
+
+        document.getElementById("isiMateri").value =
+            semuaMateri[index].isi;
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function hapusMateri(index) {
+        if (confirm("Apakah kamu yakin ingin menghapus materi ini?")) {
+            semuaMateri.splice(index, 1);
+            simpanMateri();
+            tampilkanMateri();
+        }
+    }
+
+    function batalEditMateri() {
+        materiSedangDiedit = null;
+        document.getElementById("judulMateri").value = "";
+        document.getElementById("isiMateri").value = "";
+    }
+
+    tampilkanMateri();
+</script>
+
+</body>
+</html>

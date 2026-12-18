@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA MATHVERSE | Kelompok 3</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f5ff;
+    color: #343653;
+    line-height: 1.7;
+}
+
+header {
+    background: linear-gradient(120deg,#dce9ff,#eadfff);
+    text-align: center;
+    padding: 40px 20px;
+}
+
+header h1 {
+    color: #687cc5;
+    margin-bottom: 5px;
+}
+
+nav {
+    background: white;
+    padding: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 3px 12px #deddf0;
+}
+
+nav a {
+    text-decoration: none;
+    color: #687cc5;
+    background: #edf0ff;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+section {
+    background: white;
+    padding: 25px;
+    margin: 22px 0;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px #deddf0;
+    scroll-margin-top: 90px;
+    overflow-x: auto;
+}
+
+h2 {
+    color: #7189d8;
+    border-bottom: 2px solid #e7eaff;
+    padding-bottom: 8px;
+}
+
+h3 {
+    color: #8c79bd;
+}
+
+/* KOTAK RUMUS */
+.formula {
+    background: #f0f1ff;
+    padding: 15px;
+    border-radius: 12px;
+    margin: 12px 0;
+    text-align: center;
+    overflow-x: auto;
+}
+
+/* TAMPILAN MATRIKS */
+.matrix-wrap {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    margin: 5px;
+    white-space: nowrap;
+}
+
+.matrix {
+    border-collapse: collapse;
+    border-left: 2px solid #343653;
+    border-right: 2px solid #343653;
+    margin: 0 4px;
+    font-family: "Times New Roman", serif;
+    font-size: 19px;
+}
+
+.matrix td {
+    padding: 2px 10px;
+    text-align: center;
+    min-width: 24px;
+}
+
+.matrix-order {
+    font-size: 12px;
+    align-self: flex-end;
+    margin: 0 0 2px 2px;
+    color: #687cc5;
+}
+
+.math-line {
+    margin: 12px 0;
+    text-align: center;
+    font-family: "Times New Roman", serif;
+    font-size: 19px;
+    overflow-x: auto;
+}
+
+.formula-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    overflow-x: auto;
+}
+
+.example {
+    background: #f4faff;
+    border-left: 4px solid #9bb9ed;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+button {
+    border: none;
+    background: #8298df;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+button:hover {
+    background: #687cc5;
+}
+
+.option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #f0f1ff;
+    color: #343653;
+    margin: 10px 0;
+    padding: 13px;
+}
+
+.option:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.correct {
+    background: #d8f5df !important;
+    color: #205b30 !important;
+}
+
+.wrong {
+    background: #ffe0e5 !important;
+    color: #8b2838 !important;
+}
+
+#feedback {
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+    background: #f4faff;
+}
+
+#back {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: #8298df;
+    color: white;
+    padding: 14px;
+    border-radius: 12px;
+    margin: 30px auto;
+    max-width: 250px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #8585a7;
+}
+
+@media(max-width:600px) {
+    .container {
+        padding: 12px;
+    }
+
+    section {
+        padding: 17px;
+    }
+
+    .matrix {
+        font-size: 17px;
+    }
+
+    .matrix td {
+        padding: 2px 7px;
+    }
+
+    .formula {
+        padding: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>✧ NEXORA MATHVERSE ✧</h1>
+    <h2>Kelompok 3: Matriks</h2>
+    <p>Explore the Beautiful World of Mathematics</p>
+</header>
+
+<nav>
+    <a href="#pengertian">Pengertian</a>
+    <a href="#ordo">Ordo</a>
+    <a href="#jenis">Jenis Matriks</a>
+    <a href="#kesamaan">Kesamaan</a>
+    <a href="#operasi">Operasi</a>
+    <a href="#determinan">Determinan</a>
+    <a href="#invers">Invers</a>
+    <a href="#transpose">Transpose</a>
+    <a href="#contoh">Contoh Soal</a>
+    <a href="#kuis">Kuis</a>
+</nav>
+
+<main class="container">
+
+<!-- 1. PENGERTIAN -->
+
+<section id="pengertian">
+<h2>1. Pengertian Matriks</h2>
+
+<p>
+Matriks adalah susunan bilangan, simbol, atau elemen
+yang disusun dalam baris dan kolom serta ditulis
+di dalam tanda kurung.
+</p>
+
+<p>
+Matriks digunakan untuk menyederhanakan penyajian data
+dan membantu menyelesaikan berbagai persoalan matematika.
+</p>
+
+<div class="formula">
+    A =
+    <div class="matrix-wrap">
+        <table class="matrix">
+            <tr><td>1</td><td>2</td></tr>
+            <tr><td>3</td><td>4</td></tr>
+        </table>
+    </div>
+</div>
+
+<p>
+Elemen matriks adalah setiap bilangan yang terdapat
+di dalam matriks.
+</p>
+</section>
+
+<!-- 2. ORDO -->
+
+<section id="ordo">
+<h2>2. Ordo Matriks</h2>
+
+<p>
+Ordo adalah ukuran matriks yang menunjukkan banyaknya
+baris dan kolom.
+</p>
+
+<div class="formula">
+    <strong>Ordo = Banyak Baris × Banyak Kolom</strong>
+</div>
+
+<p>Contoh matriks:</p>
+
+<div class="formula">
+    A =
+    <div class="matrix-wrap">
+        <table class="matrix">
+            <tr><td>2</td><td>3</td><td>-1</td><td>5</td></tr>
+            <tr><td>1</td><td>2</td><td>4</td><td>3</td></tr>
+            <tr><td>5</td><td>0</td><td>3</td><td>1</td></tr>
+        </table>
+        <span class="matrix-order">3 × 4</span>
+    </div>
+</div>
+
+<p>
+Matriks di atas memiliki 3 baris dan 4 kolom.
+Jadi, ordonya adalah 3 × 4.
+</p>
+
+<p>
+Elemen matriks a<sub>ij</sub> menunjukkan elemen
+pada baris ke-i dan kolom ke-j.
+</p>
+
+<div class="example">
+<strong>Contoh:</strong>
+<br>
+Pada matriks di atas, elemen a<sub>23</sub> = 4.
+<br>
+Artinya, elemen baris kedua kolom ketiga adalah 4.
+</div>
+</section>
+
+<!-- 3. JENIS MATRIKS -->
+
+<section id="jenis">
+<h2>3. Jenis-Jenis Matriks</h2>
+
+<h3>a. Matriks Baris</h3>
+<p>Matriks yang hanya memiliki satu baris.</p>
+
+<div class="formula">
+    A =
+    <div class="matrix-wrap">
+        <table class="matrix">
+            <tr><td>2</td><td>4</td><td>6</td></tr>
+        </table>
+        <span class="matrix-order">1 × 3</span>
+    </div>
+</div>
+
+<h3>b. Matriks Kolom</h3>
+<p>Matriks yang hanya memiliki satu kolom.</p>
+
+<div class="formula">
+    B =
+    <div class="matrix-wrap">
+        <table class="matrix">
+            <tr><td>2</td></tr>
+            <tr><td>4</td></tr>
+            <tr><td>6</td></tr>
+        </table>
+        <span class="matrix-order">3 × 1</span>
+    </div>
+</div>
+
+<h3>c. Matriks Persegi</h3>
+<p>Matriks yang jumlah baris dan kolomnya sama.</p>
+
+<div class="formula">
+    C =
+    <div class="matrix-wrap">
+        <table class="matrix">
+            <tr><td>1</td><td>2</td></tr>
+            <tr><td>3</td><td>4</td></tr>
+        </table>
+        <span class="matrix-order">2 × 2</span>
+    </div>
+</div>
+
+<h3>d. Matriks Nol</h3>
+<p>Matriks yang semua elemennya bernilai nol.</p>
+
+<div class="formula">
+    O =
+    <div class="matrix-wrap">
+        <table class="matrix">
+            <tr><td>0</td><td>0</td></tr>
+            <tr><td>0</td><td>0</td></tr>
+        </table>
+    </div>
+</div>
+
+<h3>e. Matriks Identitas</h3>
+<p>
+Matriks persegi dengan diagonal utama bernilai satu
+dan elemen lainnya nol.
+</p>
+
+<div class="formula">
+    I =
+    <div class="matrix-wrap">
+        <table class="matrix">
+            <tr><td>1</td><td>0</td></tr>
+            <tr><td>0</td><td>1</td></tr>
+        </table>
+    </div>
+</div>
+
+<h3>f. Matriks Diagonal</h3>
+<p>
+Matriks persegi yang elemen di luar diagonal utamanya
+bernilai nol.
+</p>
+
+<div class="formula">
+    D =
+    <div class="matrix-wrap">
+        <table class="matrix">
+            <tr><td>2</td><td>0</td><td>0</td></tr>
+            <tr><td>0</td><td>5</td><td>0</td></tr>
+            <tr><td>0</td><td>0</td><td>3</td></tr>
+        </table>
+    </div>
+</div>
+
+<h3>g. Matriks Segitiga Atas</h3>
+<p>Elemen di bawah diagonal utama bernilai nol.</p>
+
+<div class="formula">
+    A =
+    <div class="matrix-wrap">
+        <table class="matrix">
+            <tr><td>1</td><td>2</td><td>3</td></tr>
+            <tr><td>0</td><td>4</td><td>5</td></tr>
+            <tr><td>0</td><td>0</td><td>6</td></tr>
+        </table>
+    </div>
+</div>
+
+<h3>h. Matriks Segitiga Bawah</h3>
+<p>Elemen di atas diagonal utama bernilai nol.</p>
+
+<div class="formula">
+    B =
+    <div class="matrix-wrap">
+        <table class="matrix">
+            <tr><td>1</td><td>0</td><td>0</td></tr>
+            <tr><td>2</td><td>3</td><td>0</td></tr>
+            <tr><td>4</td><td>5</td><td>6</td></tr>
+        </table>
+    </div>
+</div>
+</section>
+
+<!-- 4. KESAMAAN -->
+
+<section id="kesamaan">
+<h2>4. Kesamaan Matriks</h2>
+
+<p>
+Dua matriks dikatakan sama apabila memiliki ordo yang sama
+dan setiap elemen yang bersesuaian memiliki nilai yang sama.
+</p>
+
+<div class="formula">
+    <div class="formula-row">
+        <span>A =</span>
+        <div class="matrix-wrap">
+            <table class="matrix">
+                <tr><td>2</td><td>3</td></tr>
+                <tr><td>4</td><td>5</td></tr>
+            </table>
+        </div>
+
+        <span>B =</span>
+        <div class="matrix-wrap">
+            <table class="matrix">
+                <tr><td>2</td><td>3</td></tr>
+                <tr><td>4</td><td>5</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="math-line">Maka A = B</div>
+</div>
+
+<div class="example">
+<strong>Kesimpulan:</strong>
+Dua matriks hanya dapat dikatakan sama jika ordonya sama
+dan semua elemen yang seletak bernilai sama.
+</div>
+</section>
+
+<!-- 5. OPERASI -->
+
+<section id="operasi">
+<h2>5. Operasi Matriks</h2>
+
+<h3>a. Penjumlahan Matriks</h3>
+
+<p>
+Penjumlahan matriks dilakukan dengan menjumlahkan
+elemen-elemen yang memiliki posisi bersesuaian.
+</p>
+
+<div class="formula">
+    <div class="formula-row">
+        <div class="matrix-wrap">
+            <table class="matrix">
+                <tr><td>1</td><td>2</td></tr>
+                <tr><td>3</td><td>4</td></tr>
+            </table>
+        </div>
+
+        <span>+</span>
+
+        <div class="matrix-wrap">
+            <table class="matrix">
+                <tr><td>3</td><td>4</td></tr>
+                <tr><td>1</td><td>2</td></tr>
+            </table>
+        </div>
+
+        <span>=</span>
+
+        <div class="matrix-wrap">
+            <table class="matrix">
+                <tr><td>4</td><td>6</td></tr>
+                <tr><td>4</td><td>6</td></tr>
+            </table>
+        </div>
+    </div>
+</div>
+
+<h3>b. Pengurangan Matriks</h3>
+
+<p>
+Pengurangan matriks dilakukan dengan mengurangkan
+elemen-elemen yang memiliki posisi bersesuaian.
+</p>
+
+<div class="formula">
+    <div class="formula-row">
+        <div class="matrix-wrap">
+            <table class="matrix">
+                <tr><td>5</td><td>6</td></tr>
+                <tr><td>7</td><td>8</td></tr>
+            </table>
+        </div>
+
+        <span>−</span>
+
+        <div class="matrix-wrap">
+            <table class="matrix">
+                <tr><td>2</td><td>3</td></tr>
+                <tr><td>4</td><td>5</td></tr>
+            </table>
+        </div>
+
+        <span>=</span>
+
+        <div class="matrix-wrap">
+            <table class="matrix">
+                <tr><td>3</td><td>3</td></tr>
+                <tr><td>3</td><td>3</td></tr>
+            </table>
+        </div>
+    </div>
+</div>
+
+<h3>c. Perkalian Skalar</h3>
+
+<p>
+Perkalian skalar adalah perkalian setiap elemen matriks
+dengan suatu bilangan.
+</p>
+
+<div class="formula">
+    <div class="formula-row">
+        <span>2 ×</span>
+
+        <div class="matrix-wrap">
+            <table class="matrix">
+                <tr><td>1</td><td>2</td></tr>
+                <tr><td>3</td><td>4</td></tr>
+            </table>
+        </div>
+
+        <span>=</span>
+
+        <div class="matrix-wrap">
+            <table class="matrix">
+                <tr><td>2</td><td>4</td></tr>
+                <tr><td>6</td><td>8</td></tr>
+            </table>
+        </div>
+    </div>
+</div>
+
+<h3>d. Perkalian Matriks</h3>
+
+<p>
+Perkalian matriks dapat dilakukan apabila jumlah kolom
+matriks pertama sama dengan jumlah baris matriks kedua.
+</p>
+
+<div class="formula">
+    <strong>
+    A berordo m × n
+    <br>
+    B berordo n × p
+    <br>
+    AB berordo m × p
+    </strong>
+</div>
+
+<div class="example">
+<strong>Contoh:</strong>
+
+<div class="formula-row">
+    <div class="matrix-wrap">
+        <table class="matrix">
+            <tr><td>1</td><td>2</td></tr>
+            <tr><td>3</td><td>4</td></tr>
+        </table>
+    </div>
+
+    <span>×</span>
+
+    <div class="matrix-wrap">
+        <table class="matrix">
+            <tr><td>5</td><td>6</td></tr>
+            <tr><td>7</td><td>8</td></tr>
+        </table>
+    </div>
+</div>
+
+<div class="math-line">=</div>
+
+<div class="formula-row">
+    <div class="matrix-wrap">
+        <table class="matrix">
+            <tr><td>19</td><td>22</td></tr>
+            <tr><td>43</td><td>50</td></tr>
+        </table>
+    </div>
+</div>
+</div>
+</section>
+
+<!-- 6. DETERMINAN -->
+
+<section id="determinan">
+<h2>6. Determinan Matriks</h2>
+
+<p>
+Determinan adalah nilai khusus dari suatu matriks persegi.
+</p>
+
+<h3>Determinan Matriks Ordo 2 × 2</h3>
+
+<div class="formula">
+    A =
+    <div class="matrix-wrap">
+        <table class="matrix">
+            <tr><td>a</td><td>b</td></tr>
+            <tr><td>c</td><td>d</td></tr>
+        </table>
+    </div>
+
+    <div class="math-line">
+        det(A) = ad − bc
+    </div>
+</div>
+
+<div class="example">
+<strong>Contoh:</strong>
+
+<div class="formu

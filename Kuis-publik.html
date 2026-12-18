@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kuis & Latihan | NEXORA MATHVERSE</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f5f5ff;
+    color: #505477;
+}
+
+header {
+    background: linear-gradient(120deg, #dce9ff, #eadfff, #fce5f1);
+    padding: 45px 20px;
+    text-align: center;
+    border-radius: 0 0 30px 30px;
+}
+
+header h1 {
+    color: #7189d8;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #72799c;
+    margin-top: 5px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px;
+}
+
+.back {
+    display: inline-block;
+    margin: 10px 0 25px;
+    color: #7189d8;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.intro {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    margin-bottom: 25px;
+    border: 1px solid #e1e5ff;
+    box-shadow: 0 4px 15px #deddf0;
+}
+
+.intro h2 {
+    color: #7189d8;
+    margin-bottom: 12px;
+}
+
+.intro p {
+    line-height: 1.7;
+}
+
+.media-filter {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dfe3ff;
+    border-radius: 13px;
+    font-size: 14px;
+    outline: none;
+    background: white;
+}
+
+input:focus, select:focus {
+    border-color: #8c9de0;
+}
+
+.kuis-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.kuis-card {
+    background: linear-gradient(145deg, #ffffff, #f9f0ff);
+    border: 1px solid #e1e5ff;
+    padding: 23px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px #deddf0;
+    transition: .3s;
+}
+
+.kuis-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px #deddf0;
+}
+
+.kuis-card h3 {
+    color: #7189d8;
+    margin-bottom: 12px;
+}
+
+.kuis-card p {
+    line-height: 1.7;
+    margin-bottom: 15px;
+    overflow-wrap: anywhere;
+}
+
+.badge {
+    display: inline-block;
+    background: #e8eaff;
+    color: #7189d8;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 13px;
+}
+
+.buka {
+    display: inline-block;
+    padding: 11px 18px;
+    background: #8498df;
+    color: white;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.buka:hover {
+    background: #7189d8;
+}
+
+.kosong {
+    text-align: center;
+    padding: 40px 20px;
+    background: white;
+    border-radius: 20px;
+    color: #8588a5;
+    grid-column: 1 / -1;
+    border: 1px solid #e1e5ff;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: #8588a5;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    .container {
+        padding: 15px;
+    }
+
+    .media-filter {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎯 Kuis & Latihan</h1>
+    <p>NEXORA MATHVERSE</p>
+    <p>Explore Your Mathematical Universe</p>
+</header>
+
+<div class="container">
+
+    <a href="../index.html" class="back">
+        ← Kembali ke Halaman Utama
+    </a>
+
+    <section class="intro">
+        <h2>Selamat Datang di Dunia Kuis! 🫧</h2>
+        <p>
+            Temukan berbagai kuis interaktif dan latihan matematika.
+            Asah kemampuan, uji pemahaman, dan nikmati pengalaman
+            belajar yang menyenangkan.
+        </p>
+    </section>
+
+    <div class="media-filter">
+        <input
+            type="text"
+            id="cariKuis"
+            placeholder="🔍 Cari kuis dan latihan..."
+        >
+
+        <select id="filterKategori">
+            <option value="semua">✨ Semua Kategori</option>
+            <option value="Kuis Matematika">Kuis Matematika</option>
+            <option value="Latihan Soal">Latihan Soal</option>
+            <option value="Evaluasi">Evaluasi</option>
+            <option value="Permainan Edukasi">Permainan Edukasi</option>
+            <option value="Lainnya">Lainnya</option>
+        </select>
+    </div>
+
+    <div id="daftarKuis" class="kuis-grid"></div>
+
+</div>
+
+<footer>
+    © 2026 NEXORA MATHVERSE
+    <br>
+    Learn, Explore, and Enjoy Mathematics ☁️
+</footer>
+
+<script>
+
+function tampilkanKuis() {
+
+    const semuaKuis = JSON.parse(
+        localStorage.getItem("tautanKuisNexora")
+    ) || [];
+
+    const wadah = document.getElementById("daftarKuis");
+
+    const pencarian = document
+        .getElementById("cariKuis")
+        .value.toLowerCase();
+
+    const filter = document
+        .getElementById("filterKategori")
+        .value;
+
+    wadah.innerHTML = "";
+
+    const hasil = semuaKuis.filter(kuis => {
+
+        const cocokCari =
+            kuis.judul.toLowerCase().includes(pencarian) ||
+            kuis.deskripsi.toLowerCase().includes(pencarian);
+
+        const cocokKategori =
+            filter === "semua" ||
+            kuis.kategori === filter;
+
+        return cocokCari && cocokKategori;
+    });
+
+    if (hasil.length === 0) {
+
+        wadah.innerHTML = `
+            <div class="kosong">
+                <h2>🫧 Belum Ada Kuis</h2>
+                <p>
+                    Kuis dan latihan akan muncul di sini
+                    setelah tautan ditambahkan oleh admin.
+                </p>
+            </div>
+        `;
+
+        return;
+    }
+
+    hasil.forEach(kuis => {
+
+        const kartu = document.createElement("div");
+        kartu.className = "kuis-card";
+
+        const judul = document.createElement("h3");
+        judul.textContent = "🎯 " + kuis.judul;
+
+        const kategori = document.createElement("span");
+        kategori.className = "badge";
+        kategori.textContent = kuis.kategori;
+
+        const deskripsi = document.createElement("p");
+        deskripsi.textContent = kuis.deskripsi;
+
+        const buka = document.createElement("a");
+        buka.href = kuis.tautan;
+        buka.target = "_blank";
+        buka.rel = "noopener noreferrer";
+        buka.className = "buka";
+        buka.textContent = "Buka Kuis →";
+
+        kartu.append(
+            judul,
+            kategori,
+            deskripsi,
+            buka
+        );
+
+        wadah.appendChild(kartu);
+    });
+}
+
+document.getElementById("cariKuis")
+    .addEventListener("input", tampilkanKuis);
+
+document.getElementById("filterKategori")
+    .addEventListener("change", tampilkanKuis);
+
+tampilkanKuis();
+
+</script>
+
+</body>
+</html>

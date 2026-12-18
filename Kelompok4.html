@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kelompok 4 - Logika Matematika | NEXORA MATHVERSE</title>
+
+<!-- MATHJAX -->
+<script>
+window.MathJax = {
+    tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+    }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f5f5ff;
+    color: #343653;
+    line-height: 1.8;
+}
+
+/* HEADER */
+
+.hero {
+    background: linear-gradient(135deg, #dce9ff, #eadfff, #fce5f1);
+    padding: 55px 20px;
+    text-align: center;
+    border-radius: 0 0 35px 35px;
+}
+
+.hero h1 {
+    color: #6478bd;
+    font-size: 35px;
+    margin: 0 0 10px;
+}
+
+.hero p {
+    color: #646987;
+    margin: 5px;
+}
+
+/* NAVIGASI */
+
+.nav-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(245,245,255,0.96);
+    padding: 12px 8px;
+    box-shadow: 0 3px 12px #deddf0;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.nav-menu {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    min-width: max-content;
+}
+
+.nav-menu a {
+    display: inline-block;
+    text-decoration: none;
+    color: #6578b9;
+    background: white;
+    border: 1px solid #dfe3ff;
+    padding: 8px 15px;
+    border-radius: 22px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-menu a:hover {
+    background: #8498dc;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* KONTEN */
+
+.container {
+    max-width: 1050px;
+    margin: 30px auto;
+    padding: 0 18px;
+}
+
+.content-card {
+    background: white;
+    padding: 28px;
+    margin-bottom: 24px;
+    border-radius: 22px;
+    border: 1px solid #e1e5ff;
+    box-shadow: 0 5px 18px #deddf0;
+    scroll-margin-top: 90px;
+}
+
+h2 {
+    color: #7189d8;
+    border-bottom: 2px solid #e6e9ff;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+h3 {
+    color: #8b78c5;
+    margin-top: 25px;
+}
+
+.highlight {
+    background: #f0f3ff;
+    border-left: 5px solid #879be5;
+    padding: 15px 18px;
+    border-radius: 12px;
+    margin: 15px 0;
+}
+
+.example {
+    background: #fff5fa;
+    border-left: 5px solid #e8a9cb;
+    padding: 15px 18px;
+    border-radius: 12px;
+    margin: 15px 0;
+}
+
+.formula {
+    background: #f3efff;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    margin: 15px 0;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    text-align: center;
+    background: white;
+}
+
+th {
+    background: #e7eaff;
+    color: #596cae;
+}
+
+th, td {
+    border: 1px solid #dfe2f5;
+    padding: 11px;
+}
+
+tr:nth-child(even) {
+    background: #fafaff;
+}
+
+/* KUIS */
+
+.quiz-intro {
+    background: #f0f3ff;
+    padding: 18px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.quiz-progress {
+    background: #e7eaff;
+    height: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+#progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #8498dc, #c49bdc);
+    transition: 0.4s;
+}
+
+.quiz-question {
+    background: #faf9ff;
+    border: 1px solid #e5e4fa;
+    padding: 20px;
+    margin: 18px 0;
+    border-radius: 16px;
+}
+
+.question-number {
+    color: #8b78c5;
+    font-weight: bold;
+}
+
+.question-text {
+    font-weight: 600;
+    margin: 8px 0 15px;
+}
+
+.option-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: white;
+    color: #454864;
+    border: 1px solid #dfe2f5;
+    border-radius: 11px;
+    padding: 12px 15px;
+    margin: 9px 0;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.option-btn:hover:not(:disabled) {
+    background: #edf0ff;
+    border-color: #8498dc;
+}
+
+.option-btn:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.option-btn.correct {
+    background: #e4f7eb;
+    border: 2px solid #65b98a;
+    color: #286a45;
+}
+
+.option-btn.wrong {
+    background: #fff0f0;
+    border: 2px solid #e58b91;
+    color: #a33e49;
+}
+
+.feedback {
+    display: none;
+    padding: 15px;
+    margin-top: 13px;
+    border-radius: 12px;
+}
+
+.feedback.correct-feedback {
+    display: block;
+    background: #eaf8ef;
+    color: #286a45;
+}
+
+.feedback.wrong-feedback {
+    display: block;
+    background: #fff0f0;
+    color: #a33e49;
+}
+
+.quiz-result {
+    display: none;
+    background: linear-gradient(135deg, #e6ecff, #f5eaff);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.quiz-result h3 {
+    margin-top: 0;
+    font-size: 25px;
+}
+
+.retry-btn {
+    background: #8498dc;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+/* RUMUS */
+
+#rumus-dinamis {
+    scroll-margin-top: 90px;
+}
+
+/* DASHBOARD */
+
+.back-dashboard {
+    display: block;
+    width: fit-content;
+    margin: 35px auto 15px;
+    padding: 13px 25px;
+    background: linear-gradient(135deg, #8498dc, #a895d8);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    box-shadow: 0 5px 14px #d5d3ee;
+    transition: 0.3s;
+}
+
+.back-dashboard:hover {
+    transform: translateY(-3px);
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8588a5;
+}
+
+@media(max-width:600px) {
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .content-card {
+        padding: 19px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 7px;
+    }
+
+    .nav-menu {
+        justify-content: flex-start;
+    }
+}
+</style>
+</head>
+
+<body data-kelompok="Kelompok 4">
+
+<!-- HEADER -->
+
+<header class="hero">
+    <h1>🧠 LOGIKA MATEMATIKA</h1>
+    <p>Kelompok 4 - NEXORA MATHVERSE</p>
+    <p>Memahami penalaran, pernyataan, dan pembuktian matematika.</p>
+</header>
+
+<!-- NAVIGASI MATERI -->
+
+<div class="nav-wrapper">
+    <nav class="nav-menu">
+        <a href="#pengertian">Pengertian</a>
+        <a href="#pernyataan">Pernyataan</a>
+        <a href="#negasi">Negasi</a>
+        <a href="#konjungsi">Konjungsi</a>
+        <a href="#disjungsi">Disjungsi</a>
+        <a href="#implikasi">Implikasi</a>
+        <a href="#biimplikasi">Biimplikasi</a>
+        <a href="#tabel">Tabel Kebenaran</a>
+        <a href="#invers">Invers & Konvers</a>
+        <a href="#negasi-majemuk">Negasi Majemuk</a>
+        <a href="#kuantor">Kuantor</a>
+        <a href="#tautologi">Tautologi</a>
+        <a href="#kontradiksi">Kontradiksi</a>
+        <a href="#kontingensi">Kontingensi</a>
+        <a href="#aljabar">Aljabar Proposisi</a>
+        <a href="#argumen">Argumen</a>
+        <a href="#validitas">Keabsahan Argumen</a>
+        <a href="#pembuktian">Pembuktian</a>
+        <a href="#contoh-soal">Contoh Soal</a>
+        <a href="#kuis">Kuis 15 Soal</a>
+        <a href="#rangkuman">Rangkuman</a>
+    </nav>
+</div>
+
+<main class="container">
+
+<!-- 1. PENDAHULUAN -->
+
+<section class="content-card" id="pengertian">
+<h2>1. Pengertian Logika Matematika</h2>
+
+<p>
+Logika matematika merupakan cabang ilmu matematika yang mempelajari
+prinsip-prinsip penalaran yang benar serta cara menarik kesimpulan
+yang sahih.
+</p>
+
+<p>
+Logika digunakan untuk menilai apakah suatu pemikiran, pernyataan,
+atau kesimpulan dapat diterima berdasarkan aturan penalaran.
+</p>
+
+<div class="highlight">
+<b>Tujuan pembelajaran:</b>
+<ul>
+<li>Membedakan pernyataan dan bukan pernyataan.</li>
+<li>Memahami kalimat terbuka dan tertutup.</li>
+<li>Menentukan negasi suatu pernyataan.</li>
+<li>Memahami pernyataan majemuk.</li>
+<li>Membuat tabel kebenaran.</li>
+<li>Memahami kuantor.</li>
+<li>Mengidentifikasi tautologi dan kontradiksi.</li>
+<li>Memahami hukum aljabar proposisi.</li>
+<li>Menguji keabsahan argumen.</li>
+<li>Melakukan pembuktian secara logis.</li>
+</ul>
+</div>
+</section>
+
+<!-- 2. PERNYATAAN -->
+
+<section class="content-card" id="pernyataan">
+<h2>2. Kalimat dan Pernyataan</h2>
+
+<h3>A. Kalimat deklaratif</h3>
+<p>
+Kalimat deklaratif adalah kalimat yang mempunyai nilai kebenaran,
+yaitu benar atau salah.
+</p>
+
+<div class="example">
+<b>Contoh:</b>
+<ol>
+<li>Jakarta adalah ibu kota Indonesia. (Benar)</li>
+<li>7 adalah bilangan prima. (Benar)</li>
+<li>12 kurang dari 8. (Salah)</li>
+</ol>
+</div>
+
+<h3>B. Kalimat nondeklaratif</h3>
+<p>
+Kalimat nondeklaratif adalah kalimat yang tidak dapat ditentukan
+nilai kebenarannya.
+</p>
+
+<div class="example">
+<ul>
+<li>Apakah kamu sudah belajar?</li>
+<li>Tutuplah pintu itu!</li>
+<li>Alangkah indahnya pemandangan ini!</li>
+</ul>
+</div>
+
+<h3>C. Pernyataan</h3>
+<p>
+Pernyataan adalah kalimat yang mempunyai nilai kebenaran benar (B)
+atau salah (S), tetapi tidak keduanya sekaligus.
+</p>
+
+<p>
+Pernyataan biasanya dilambangkan dengan huruf kecil seperti p, q, dan r.
+</p>
+
+<h3>D. Kalimat terbuka</h3>
+<p>
+Kalimat terbuka adalah kalimat yang mengandung variabel dan nilai
+kebenarannya belum dapat ditentukan sebelum variabel tersebut
+diganti dengan suatu bilangan.
+</p>
+
+<div class="example">
+<b>Contoh:</b>
+<p>$x+5=12$</p>
+<p>Jika $x=7$, maka pernyataan tersebut benar.</p>
+<p>Jika $x=3$, maka pernyataan tersebut salah.</p>
+</div>
+
+<h3>E. Kalimat tertutup</h3>
+<p>
+Kalimat tertutup adalah kalimat yang sudah mempunyai nilai
+kebenaran yang pasti.
+</p>
+
+<div class="example">
+<ul>
+<li>$5+5=10$ (Benar)</li>
+<li>$8-3=10$ (Salah)</li>
+</ul>
+</div>
+</section>
+
+<!-- 3. NEGASI -->
+
+<section class="content-card" id="negasi">
+<h2>3. Negasi atau Ingkaran</h2>
+
+<p>
+Negasi adalah pernyataan yang mengingkari atau menyangkal
+suatu pernyataan. Negasi dilambangkan dengan $\sim p$ atau $\neg p$.
+</p>
+
+<div class="example">
+<b>Contoh:</b>
+<p>$p$: Hari ini hujan.</p>
+<p>$\sim p$: Hari ini tidak hujan.</p>
+</div>
+
+<table>
+<tr><th>p</th><th>~p</th></tr>
+<tr><td>B</td><td>S</td></tr>
+<tr><td>S</td><td>B</td></tr>
+</table>
+
+<div class="highlight">
+Jika suatu pernyataan benar, negasinya salah.
+Jika suatu pernyataan salah, negasinya benar.
+</div>
+</section>
+
+<!-- 4. KONJUNGSI -->
+
+<section class="content-card" id="konjungsi">
+<h2>4. Konjungsi</h2>
+
+<p>
+Konjungsi adalah pernyataan majemuk yang menggunakan kata penghubung
+"dan". Konjungsi dilambangkan dengan $\land$.
+</p>
+
+<div class="example">
+Misalkan:
+<p>$p$: 5 adalah bilangan ganjil.</p>
+<p>$q$: 5 adalah bilangan prima.</p>
+<p>$p \land q$: 5 adalah bilangan ganjil dan prima.</p>
+</div>
+
+<p>
+Konjungsi bernilai benar hanya jika kedua pernyataannya benar.
+</p>
+
+<table>
+<tr><th>p</th><th>q</th><th>p ∧ q</th></tr>
+<tr><td>B</td><td>B</td><td>B</td></tr>
+<tr><td>B</td><td>S</td><td>S</td></tr>
+<tr><td>S</td><td>B</td><td>S</td></tr>
+<tr><td>S</td><td>S</td><td>S</td></tr>
+</table>
+</section>
+
+<!-- 5. DISJUNGSI -->
+
+<section class="content-card" id="disjungsi">
+<h2>5. Disjungsi</h2>
+
+<p>
+Disjungsi adalah pernyataan majemuk yang menggunakan kata penghubung
+"atau". Lambangnya adalah $\lor$.
+</p>
+
+<p>
+Disjungsi inklusif bernilai benar jika paling sedikit satu
+pernyataan benar.
+</p>
+
+<div class="example">
+<p>$p$: 4 adalah bilangan genap.</p>
+<p>$q$: 4 adalah bilangan prima.</p>
+<p>$p \lor q$: 4 adalah bilangan genap atau prima.</p>
+</div>
+
+<table>
+<tr><th>p</th><th>q</th><th>p ∨ q</th></tr>
+<tr><td>B</td><td>B</td><td>B</td></tr>
+<tr><td>B</td><td>S</td><td>B</td></tr>
+<tr><td>S</td><td>B</td><td>B</td></tr>
+<tr><td>S</td><td>S</td><td>S</td></tr>
+</table>
+
+<h3>Disjungsi eksklusif</h3>
+<p>
+Disjungsi eksklusif bernilai benar jika tepat satu pernyataan benar.
+</p>
+
+<div class="formula">$p \oplus q$</div>
+
+<table>
+<tr><th>p</th><th>q</th><th>p ⊕ q</th></tr>
+<tr><td>B</td><td>B</td><td>S</td></tr>
+<tr><td>B</td><td>S</td><td>B</td></tr>
+<tr><td>S</td><td>B</td><td>B</td></tr>
+<tr><td>S</td><td>S</td><td>S</td></tr>
+</table>
+</section>
+
+<!-- 6. IMPLIKASI -->
+
+<section class="content-card" id="implikasi">
+<h2>6. Implikasi</h2>
+
+<p>
+Implikasi adalah pernyataan majemuk berbentuk "jika p maka q".
+Lambangnya adalah $\Rightarrow$ atau $\to$.
+</p>
+
+<div class="example">
+<p>$p$: Saya belajar.</p>
+<p>$q$: Saya memahami materi.</p>
+<p>
+$p \Rightarrow q$: Jika saya belajar, maka saya memahami materi.
+</p>
+</div>
+
+<p>
+Implikasi hanya bernilai salah ketika p benar dan q salah.
+</p>
+
+<table>
+<tr><th>p</th><th>q</th><th>p ⇒ q</th></tr>
+<tr><td>B</td><td>B</td><td>B</td></tr>
+<tr><td>B</td><td>S</td><td>S</td></

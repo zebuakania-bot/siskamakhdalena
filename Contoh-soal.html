@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contoh Soal | NEXORA MATHVERSE</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #f5f5ff;
+            color: #4d5275;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #7189d8;
+        }
+
+        .form-box, .content-card {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 18px;
+            box-shadow: 0 4px 15px #deddf0;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dce0fa;
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 11px 18px;
+            margin: 12px 5px 0 0;
+            border: none;
+            border-radius: 10px;
+            background: #8299df;
+            color: white;
+            cursor: pointer;
+        }
+
+        .hapus {
+            background: #e58d9c;
+        }
+
+        .isi {
+            white-space: pre-wrap;
+            line-height: 1.7;
+        }
+
+        .kosong {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📝 Contoh Soal</h1>
+
+    <p style="text-align:center;">
+        NEXORA MATHVERSE
+        <br>
+        Explore My Mathematical Universe
+    </p>
+
+    <div class="form-box">
+
+        <h2>✏️ Tambahkan Contoh Soal</h2>
+
+        <label>Judul Soal</label>
+        <input
+            type="text"
+            id="judulSoal"
+            placeholder="Masukkan judul soal"
+        >
+
+        <label>Pertanyaan</label>
+        <textarea
+            id="pertanyaanSoal"
+            placeholder="Tuliskan pertanyaan soal"
+        ></textarea>
+
+        <label>Jawaban</label>
+        <textarea
+            id="jawabanSoal"
+            placeholder="Tuliskan jawaban soal"
+        ></textarea>
+
+        <label>Pembahasan</label>
+        <textarea
+            id="pembahasanSoal"
+            placeholder="Tuliskan pembahasan soal"
+        ></textarea>
+
+        <button type="button" onclick="tambahSoal()">
+            ➕ Tambahkan Soal
+        </button>
+
+        <button type="button" onclick="batalEditSoal()">
+            Batal Edit
+        </button>
+
+    </div>
+
+    <h2>📚 Daftar Contoh Soal</h2>
+
+    <div id="daftarSoal"></div>
+
+    <button
+        type="button"
+        onclick="location.href='dashboard.html'"
+    >
+        ← Kembali ke Dashboard
+    </button>
+
+</div>
+
+<script>
+    const kunciSoal = "contohNexora";
+
+    let semuaSoal = JSON.parse(
+        localStorage.getItem(kunciSoal) || "[]"
+    );
+
+    let soalSedangDiedit = null;
+
+
+    function simpanSoal() {
+        localStorage.setItem(
+            kunciSoal,
+            JSON.stringify(semuaSoal)
+        );
+    }
+
+
+    function tambahSoal() {
+        const judul = document.getElementById("judulSoal").value.trim();
+        const pertanyaan = document.getElementById("pertanyaanSoal").value.trim();
+        const jawaban = document.getElementById("jawabanSoal").value.trim();
+        const pembahasan = document.getElementById("pembahasanSoal").value.trim();
+
+        if (!judul || !pertanyaan || !jawaban || !pembahasan) {
+            alert("Mohon lengkapi semua data contoh soal!");
+            return;
+        }
+
+        const data = {
+            judul: judul,
+            pertanyaan: pertanyaan,
+            jawaban: jawaban,
+            pembahasan: pembahasan
+        };
+
+        if (soalSedangDiedit !== null) {
+            semuaSoal[soalSedangDiedit] = data;
+            alert("Contoh soal berhasil diperbarui!");
+        } else {
+            semuaSoal.push(data);
+            alert("Contoh soal berhasil ditambahkan!");
+        }
+
+        simpanSoal();
+        batalEditSoal();
+        tampilkanSoal();
+    }
+
+
+    function tampilkanSoal() {
+        const daftar = document.getElementById("daftarSoal");
+
+        daftar.innerHTML = "";
+
+        if (semuaSoal.length === 0) {
+            daftar.innerHTML =
+                '<div class="kosong">Belum ada contoh soal.</div>';
+            return;
+        }
+
+        semuaSoal.forEach(function(soal, index) {
+            const kartu = document.createElement("div");
+            kartu.className = "content-card";
+
+            const judul = document.createElement("h3");
+            judul.textContent = soal.judul || "Tanpa Judul";
+
+            const pertanyaan = document.createElement("p");
+            pertanyaan.className = "isi";
+            pertanyaan.textContent =
+                "Pertanyaan: " + (soal.pertanyaan || soal.soal || "");
+
+            const jawaban = document.createElement("p");
+            jawaban.className = "isi";
+            jawaban.textContent =
+                "Jawaban: " + (soal.jawaban || "");
+
+            const pembahasan = document.createElement("p");
+            pembahasan.className = "isi";
+            pembahasan.textContent =
+                "Pembahasan: " + (soal.pembahasan || "");
+
+            const tombolEdit = document.createElement("button");
+            tombolEdit.textContent = "✏️ Edit";
+            tombolEdit.onclick = function() {
+                editSoal(index);
+            };
+
+            const tombolHapus = document.createElement("button");
+            tombolHapus.textContent = "🗑️ Hapus";
+            tombolHapus.className = "hapus";
+            tombolHapus.onclick = function() {
+                hapusSoal(index);
+            };
+
+            kartu.appendChild(judul);
+            kartu.appendChild(pertanyaan);
+            kartu.appendChild(jawaban);
+            kartu.appendChild(pembahasan);
+            kartu.appendChild(tombolEdit);
+            kartu.appendChild(tombolHapus);
+
+            daftar.appendChild(kartu);
+        });
+    }
+
+
+    function editSoal(index) {
+        soalSedangDiedit = index;
+
+        const soal = semuaSoal[index];
+
+        document.getElementById("judulSoal").value =
+            soal.judul || "";
+
+        document.getElementById("pertanyaanSoal").value =
+            soal.pertanyaan || soal.soal || "";
+
+        document.getElementById("jawabanSoal").value =
+            soal.jawaban || "";
+
+        document.getElementById("pembahasanSoal").value =
+            soal.pembahasan || "";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+
+    function hapusSoal(index) {
+        const yakin = confirm(
+            "Apakah kamu yakin ingin menghapus contoh soal ini?"
+        );
+
+        if (yakin) {
+            semuaSoal.splice(index, 1);
+            simpanSoal();
+            tampilkanSoal();
+        }
+    }
+
+
+    function batalEditSoal() {
+        soalSedangDiedit = null;
+
+        document.getElementById("judulSoal").value = "";
+        document.getElementById("pertanyaanSoal").value = "";
+        document.getElementById("jawabanSoal").value = "";
+        document.getElementById("pembahasanSoal").value = "";
+    }
+
+
+    tampilkanSoal();
+</script>
+
+</body>
+</html>
